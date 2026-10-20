@@ -69,6 +69,51 @@ export default function About() {
             ))}
           </motion.div>
         </div>
+
+        {/* GitHub Contribution Snake Activity */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          className="mt-16 card p-6 md:p-8 text-center"
+        >
+          <div className="flex flex-col sm:flex-row items-center justify-between gap-4 mb-6">
+            <div className="text-center sm:text-left">
+              <h3 className="text-lg md:text-xl font-bold text-slate-900 dark:text-white flex items-center justify-center sm:justify-start gap-2">
+                <span>🐍</span> Live GitHub Contribution Activity
+              </h3>
+              <p className="text-xs md:text-sm text-slate-500 dark:text-slate-400">
+                Interactive commit grid animated with the custom contribution snake game.
+              </p>
+            </div>
+            <a
+              href="https://github.com/Puguh-Muqoddam"
+              target="_blank"
+              rel="noreferrer"
+              className="px-4 py-2 text-xs font-mono font-semibold rounded-full bg-brand-blue/10 text-brand-blue hover:bg-brand-blue/20 transition-colors"
+            >
+              github.com/Puguh-Muqoddam
+            </a>
+          </div>
+
+          <div className="overflow-x-auto py-2">
+            <picture>
+              <source
+                media="(prefers-color-scheme: dark)"
+                srcSet="https://raw.githubusercontent.com/Puguh-Muqoddam/Puguh-Muqoddam/output/github-contribution-grid-snake-dark.svg"
+              />
+              <source
+                media="(prefers-color-scheme: light)"
+                srcSet="https://raw.githubusercontent.com/Puguh-Muqoddam/Puguh-Muqoddam/output/github-contribution-grid-snake.svg"
+              />
+              <img
+                className="w-full min-w-[700px] mx-auto rounded-lg"
+                alt="GitHub Contribution Grid Snake"
+                src="https://raw.githubusercontent.com/Puguh-Muqoddam/Puguh-Muqoddam/output/github-contribution-grid-snake-dark.svg"
+              />
+            </picture>
+          </div>
+        </motion.div>
       </div>
     </section>
   );
