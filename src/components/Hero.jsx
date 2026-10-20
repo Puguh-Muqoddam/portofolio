@@ -1,11 +1,12 @@
 import { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
-import { ArrowRight, ChevronDown } from 'lucide-react';
+import { ArrowRight, ChevronDown, Code2 } from 'lucide-react';
 
 export default function Hero() {
   const roles = [
-    "Legislative & Policy Enthusiast",
-    "Organizational Development Lead",
+    "Tech Lead - Organizational Systems",
+    "Head of Legislation @ BLM FEB UNAIR",
+    "Full-Stack Web Architect (Next.js & TS)",
     "Student of Islamic Economics"
   ];
   
@@ -15,12 +16,12 @@ export default function Hero() {
 
   // Typing effect logic
   useEffect(() => {
-    const typeSpeed = isDeleting ? 50 : 100;
+    const typeSpeed = isDeleting ? 40 : 80;
     const currentRole = roles[currentRoleIndex];
 
     const timeout = setTimeout(() => {
       if (!isDeleting && currentText === currentRole) {
-        setTimeout(() => setIsDeleting(true), 1500); // Wait before deleting
+        setTimeout(() => setIsDeleting(true), 1600); // Wait before deleting
       } else if (isDeleting && currentText === '') {
         setIsDeleting(false);
         setCurrentRoleIndex((prev) => (prev + 1) % roles.length);
@@ -44,34 +45,39 @@ export default function Hero() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5 }}
         >
-          <p className="text-brand-blue font-mono mb-4 text-lg">Hello, I'm</p>
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-blue/10 text-brand-blue text-sm font-mono font-medium mb-6">
+            <Code2 size={16} />
+            <span>Tech & Organizational Systems Architect</span>
+          </div>
+
           <h1 className="text-5xl md:text-7xl lg:text-8xl font-bold tracking-tighter mb-6">
             Puguh Muqoddam
           </h1>
           
           <div className="h-12 md:h-16 mb-8 flex justify-center items-center">
-            <h2 className="text-2xl md:text-4xl text-slate-600 dark:text-slate-400 font-medium typing-cursor">
+            <h2 className="text-xl md:text-3xl lg:text-4xl text-slate-600 dark:text-slate-400 font-medium typing-cursor">
               {currentText}
             </h2>
           </div>
 
-          <p className="max-w-2xl mx-auto text-lg text-slate-600 dark:text-slate-400 mb-10 leading-relaxed">
-            Menyatukan Aspirasi, Menegakkan Demokrasi. Turning aspirations into actionable policy and measurable impact through legislative governance and community empowerment.
+          <p className="max-w-3xl mx-auto text-base md:text-lg text-slate-600 dark:text-slate-400 mb-10 leading-relaxed">
+            <em>"Menyatukan Aspirasi, Mengakselerasi Digitalisasi, Menegakkan Demokrasi"</em><br className="hidden sm:inline" />
+            Bridging full-stack web engineering, parliamentary governance, and organizational transformation to deliver production-grade platforms and institutional impact.
           </p>
 
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
             <a 
-              href="#experience" 
-              className="px-8 py-4 bg-brand-blue hover:bg-blue-600 text-white rounded-full font-medium transition-all flex items-center gap-2 group"
+              href="#projects" 
+              className="px-8 py-4 bg-brand-blue hover:bg-blue-600 text-white rounded-full font-medium transition-all flex items-center gap-2 group shadow-lg shadow-brand-blue/20"
             >
-              View My Work
+              Explore Systems & Projects
               <ArrowRight size={18} className="group-hover:translate-x-1 transition-transform" />
             </a>
             <a 
               href="#contact" 
               className="px-8 py-4 bg-transparent border-2 border-slate-200 dark:border-slate-800 hover:border-brand-blue dark:hover:border-brand-blue rounded-full font-medium transition-colors"
             >
-              Contact Me
+              Get In Touch
             </a>
           </div>
         </motion.div>

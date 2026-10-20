@@ -13,17 +13,17 @@ export default function Contact() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
         >
-          <p className="text-brand-blue font-mono mb-4">04. What's Next?</p>
-          <h2 className="text-5xl md:text-6xl font-bold tracking-tight mb-8">Get In Touch</h2>
+          <p className="text-brand-blue font-mono mb-4 text-sm font-semibold tracking-wider">05. What's Next?</p>
+          <h2 className="text-5xl md:text-6xl font-bold tracking-tight mb-8 text-slate-900 dark:text-white">Get In Touch</h2>
           
           <p className="text-lg text-slate-600 dark:text-slate-400 mb-12 max-w-2xl mx-auto leading-relaxed">
-            I'm currently looking for new opportunities to collaborate on projects related to civic engagement, organizational development, and policy advocacy. Whether you have a question or just want to say hi, I'll try my best to get back to you!
+            I'm always keen to collaborate on high-impact projects — whether building scalable digital systems, modernizing organizational workflows, or advancing youth policy and community empowerment. Feel free to connect!
           </p>
 
           <div className="flex flex-col sm:flex-row justify-center items-center gap-6 mb-20">
             <a 
               href="mailto:puguhmuqoddam151@gmail.com"
-              className="px-8 py-4 bg-brand-blue hover:bg-blue-600 text-white rounded-full font-medium transition-all flex items-center gap-2 group w-full sm:w-auto justify-center"
+              className="px-8 py-4 bg-brand-blue hover:bg-blue-600 text-white rounded-full font-medium transition-all flex items-center gap-2 group w-full sm:w-auto justify-center shadow-lg shadow-brand-blue/20"
             >
               <Mail size={20} />
               Say Hello
@@ -34,7 +34,7 @@ export default function Contact() {
                 href="https://www.linkedin.com/in/puguhmuqoddam" 
                 target="_blank" 
                 rel="noreferrer"
-                className="p-4 bg-slate-100 dark:bg-slate-800 hover:text-brand-blue dark:hover:text-brand-blue rounded-full transition-colors"
+                className="p-4 bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:text-brand-blue dark:hover:text-brand-blue rounded-full transition-colors"
                 aria-label="LinkedIn"
               >
                 <svg
@@ -57,7 +57,7 @@ export default function Contact() {
                 href="https://github.com/Puguh-Muqoddam" 
                 target="_blank" 
                 rel="noreferrer"
-                className="p-4 bg-slate-100 dark:bg-slate-800 hover:text-brand-blue dark:hover:text-brand-blue rounded-full transition-colors"
+                className="p-4 bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:text-brand-blue dark:hover:text-brand-blue rounded-full transition-colors"
                 aria-label="GitHub"
               >
                 <svg
@@ -86,7 +86,7 @@ export default function Contact() {
             &copy; {new Date().getFullYear()} Puguh Muqoddam. All rights reserved.
           </p>
           <p className="italic text-slate-400 text-sm flex items-center gap-2">
-            ✨ "Menyatukan Aspirasi, Menegakkan Demokrasi" ✨
+            ✨ "Menyatukan Aspirasi, Mengakselerasi Digitalisasi, Menegakkan Demokrasi" ✨
           </p>
         </div>
       </footer>

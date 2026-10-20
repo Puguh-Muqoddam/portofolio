@@ -9,7 +9,8 @@ export default function Navbar({ isDarkMode, toggleTheme }) {
     { name: 'Home', href: '#home' },
     { name: 'About', href: '#about' },
     { name: 'Skills', href: '#skills' },
-    { name: 'Experience', href: '#experience' },
+    { name: 'Projects', href: '#projects' },
+    { name: 'Leadership', href: '#experience' },
     { name: 'Contact', href: '#contact' },
   ];
 
@@ -35,7 +36,7 @@ export default function Navbar({ isDarkMode, toggleTheme }) {
           <ul className="flex items-center gap-8">
             {navLinks.map((link) => (
               <li key={link.name}>
-                <a href={link.href} className="text-sm font-medium hover:text-brand-blue transition-colors">
+                <a href={link.href} className="text-sm font-medium hover:text-brand-blue transition-colors text-slate-700 dark:text-slate-300">
                   {link.name}
                 </a>
               </li>
@@ -43,7 +44,7 @@ export default function Navbar({ isDarkMode, toggleTheme }) {
           </ul>
           <button 
             onClick={toggleTheme}
-            className="p-2 rounded-full hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
+            className="p-2 rounded-full hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors text-slate-700 dark:text-slate-300"
             aria-label="Toggle theme"
           >
             {isDarkMode ? <Sun size={20} /> : <Moon size={20} />}
@@ -54,13 +55,13 @@ export default function Navbar({ isDarkMode, toggleTheme }) {
         <div className="flex items-center gap-4 md:hidden">
           <button 
             onClick={toggleTheme}
-            className="p-2 rounded-full hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
+            className="p-2 rounded-full hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors text-slate-700 dark:text-slate-300"
           >
             {isDarkMode ? <Sun size={20} /> : <Moon size={20} />}
           </button>
           <button 
             onClick={() => setIsMenuOpen(!isMenuOpen)}
-            className="p-2 -mr-2"
+            className="p-2 -mr-2 text-slate-700 dark:text-slate-300"
           >
             {isMenuOpen ? <X size={24} /> : <Menu size={24} />}
           </button>
@@ -75,7 +76,7 @@ export default function Navbar({ isDarkMode, toggleTheme }) {
               <li key={link.name}>
                 <a 
                   href={link.href} 
-                  className="block text-lg font-medium hover:text-brand-blue transition-colors"
+                  className="block text-lg font-medium hover:text-brand-blue transition-colors text-slate-700 dark:text-slate-300"
                   onClick={() => setIsMenuOpen(false)}
                 >
                   {link.name}

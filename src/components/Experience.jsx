@@ -3,13 +3,15 @@ import { motion } from 'framer-motion';
 export default function Experience() {
   const experiences = [
     {
-      org: 'BLM FEB UNAIR',
-      role: 'Head of Legislation Department',
+      org: 'BLM FEB UNAIR (Badan Legislatif Mahasiswa)',
+      role: 'Head of Legislation Department & Tech Lead',
       period: 'Jan 2026 — Present',
       details: [
-        'Expert Staff of Administration Bureau (Mar — Dec 2025)',
-        'Executive Chair — Sidang Konstitusi Ormawa (2025)',
-        'Supervisor — BLMCLASS X INSPIRE (2025)'
+        'Directing legislative policy formulation, constitutional review, and parliamentary procedure across FEB UNAIR',
+        'Architected and led the development of JDIH BLM FEB UNAIR (Next.js 16, TypeScript, Cloudflare Workers)',
+        'Expert Staff of Administration Bureau (Mar — Dec 2025) — Standardized administrative workflows',
+        'Executive Chair — Sidang Konstitusi Ormawa (2025) — Led constitutional amendment and established UKMF ARSITEK',
+        'Supervisor — BLMCLASS X INSPIRE & Sidang AD/ART BLM FEB UNAIR (2025)'
       ]
     },
     {
@@ -17,8 +19,8 @@ export default function Experience() {
       role: 'Human Resource Development Staff',
       period: 'Jan — Dec 2025',
       details: [
-        'Executive Chair — Magang With AcSES (2025)',
-        'Event Coordinator — AESTHEDIC (2025)'
+        'Executive Chair — Magang With AcSES (2025) — Managed 15+ recruits with 100% duty completion',
+        'Event Coordinator — AESTHEDIC (2025) — Led operational logistics and event execution'
       ]
     },
     {
@@ -26,27 +28,32 @@ export default function Experience() {
       role: 'Project Leader',
       period: '2026',
       details: [
-        'Coastal Economic Empowerment program'
+        'Secured IDR 15M in funding for Coastal Economic Empowerment program',
+        'Designed sustainable social and economic frameworks for underprivileged coastal communities'
       ]
     }
   ];
 
   const achievements = [
     {
+      title: 'Digital Legal Transformation (JDIH)',
+      desc: 'Architected and deployed JDIH BLM FEB UNAIR with Next.js 16, TypeScript, Prisma 7, and Cloudflare Workers, digitizing entire legislative records.'
+    },
+    {
       title: '100% Legislative Approval Rate',
-      desc: 'Compiled 4 work program proposals for BLM\'s External Relations department — all approved without revision.'
+      desc: 'Compiled 4 comprehensive work program proposals for BLM\'s External Relations department — all approved without single revision.'
     },
     {
-      title: 'Constitutional Reform',
-      desc: 'Led the Ormawa Constitutional Session resulting in 1 constitutional amendment and the establishment of UKMF ARSITEK.'
+      title: 'Constitutional Reform & UKMF ARSITEK',
+      desc: 'Chaired the Ormawa Constitutional Session resulting in 1 constitutional amendment and the formal founding of UKMF ARSITEK.'
     },
     {
-      title: 'Community Empowerment',
-      desc: 'Secured IDR 15M funding for a coastal economic empowerment program through UNAIR SUSTAIN ACTION 2026.'
+      title: 'Community Empowerment Funding',
+      desc: 'Secured IDR 15M in competitive grant funding for coastal community economic empowerment (UNAIR SUSTAIN ACTION 2026).'
     },
     {
-      title: 'Program Innovation',
-      desc: 'Merged 2 event concepts saving 70% of the budget; teaser innovation reused across 3 subsequent events.'
+      title: 'Budget Optimization (Saved 70%)',
+      desc: 'Merged two major organizational event concepts into a single streamlined event, saving 70% of operational budget.'
     }
   ];
 
@@ -54,7 +61,7 @@ export default function Experience() {
     <section id="experience" className="bg-slate-50 dark:bg-slate-800/20 py-20">
       <div className="section-container">
         <h2 className="heading-secondary">
-          <span className="text-brand-blue">03.</span> Experience & Achievements
+          <span className="text-brand-blue">04.</span> Leadership & Achievements
         </h2>
 
         <div className="grid lg:grid-cols-2 gap-16">
@@ -65,7 +72,9 @@ export default function Experience() {
             viewport={{ once: true }}
             className="space-y-8"
           >
-            <h3 className="text-2xl font-bold mb-6 border-b border-slate-200 dark:border-slate-700 pb-4">Organizational Journey</h3>
+            <h3 className="text-2xl font-bold mb-6 border-b border-slate-200 dark:border-slate-700 pb-4 text-slate-900 dark:text-white">
+              Organizational Journey
+            </h3>
             <div className="space-y-8 relative before:absolute before:inset-0 before:ml-5 before:-translate-x-px md:before:mx-auto md:before:translate-x-0 before:h-full before:w-0.5 before:bg-gradient-to-b before:from-transparent before:via-slate-300 dark:before:via-slate-700 before:to-transparent">
               {experiences.map((exp, i) => (
                 <div key={i} className="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group is-active">
@@ -75,11 +84,11 @@ export default function Experience() {
                     <div className="flex flex-col mb-2">
                       <span className="text-brand-blue font-mono text-sm font-semibold">{exp.period}</span>
                       <h4 className="text-xl font-bold text-slate-900 dark:text-white mt-1">{exp.role}</h4>
-                      <span className="text-slate-600 dark:text-slate-400 font-medium">{exp.org}</span>
+                      <span className="text-slate-600 dark:text-slate-400 font-medium text-sm">{exp.org}</span>
                     </div>
                     <ul className="mt-4 space-y-2 text-sm text-slate-600 dark:text-slate-400 list-disc list-inside">
                       {exp.details.map((detail, idx) => (
-                        <li key={idx}>{detail}</li>
+                        <li key={idx} className="leading-relaxed">{detail}</li>
                       ))}
                     </ul>
                   </div>
@@ -96,17 +105,23 @@ export default function Experience() {
             transition={{ delay: 0.2 }}
             className="space-y-8"
           >
-            <h3 className="text-2xl font-bold mb-6 border-b border-slate-200 dark:border-slate-700 pb-4">Key Achievements</h3>
+            <h3 className="text-2xl font-bold mb-6 border-b border-slate-200 dark:border-slate-700 pb-4 text-slate-900 dark:text-white">
+              Key Milestones
+            </h3>
             <div className="grid gap-6">
               {achievements.map((achieve, i) => (
-                <div key={i} className="card group">
+                <div key={i} className="card group hover:border-brand-blue/50 transition-all">
                   <div className="flex items-start gap-4">
                     <div className="text-brand-blue font-mono text-xl opacity-50 font-bold mt-1">
                       0{i+1}
                     </div>
                     <div>
-                      <h4 className="text-lg font-bold mb-2 group-hover:text-brand-blue transition-colors">{achieve.title}</h4>
-                      <p className="text-slate-600 dark:text-slate-400 leading-relaxed">{achieve.desc}</p>
+                      <h4 className="text-lg font-bold mb-2 group-hover:text-brand-blue transition-colors text-slate-900 dark:text-white">
+                        {achieve.title}
+                      </h4>
+                      <p className="text-slate-600 dark:text-slate-400 text-sm leading-relaxed">
+                        {achieve.desc}
+                      </p>
                     </div>
                   </div>
                 </div>
