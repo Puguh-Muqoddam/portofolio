@@ -382,12 +382,12 @@ export const PUBLICATION = {
 
 export const HERO_TRIPTYCH = [
   {
-    id: 'bangkalan-fishing-fleet',
-    src: '/images/photography/bangkalan-fishing-fleet.webp',
+    id: 'tuban-fishing-fleet',
+    src: '/images/photography/tuban-fishing-fleet.webp',
     width: 1800,
     height: 1015,
-    title: 'Bangkalan Coastal Fleet',
-    caption: 'Traditional fisherfolk boats along the Madura coast, field context for TAWSEC.',
+    title: 'Tuban Fishing Fleet',
+    caption: 'Traditional wooden fishing boats anchored along the Tuban coastline, East Java.',
     accentVar: 'var(--color-3)',
     spanClass: 'md:col-span-6',
   },
@@ -440,13 +440,13 @@ export const PHOTOGRAPHY_ARCHIVE = [
     caption: 'Natural light falling across classic arched windows and timber benches.',
   },
   {
-    id: 'bangkalan-fishing-fleet',
-    src: '/images/photography/bangkalan-fishing-fleet.webp',
+    id: 'tuban-fishing-fleet',
+    src: '/images/photography/tuban-fishing-fleet.webp',
     width: 1800,
     height: 1015,
     category: 'coast',
-    title: 'Bangkalan Fishing Fleet',
-    caption: 'Anchored traditional wooden boats along the northern Madura shoreline.',
+    title: 'Tuban Fishing Fleet',
+    caption: 'Anchored traditional wooden fishing boats along the Tuban coastline, East Java.',
   },
   {
     id: 'mosque-twilight',

@@ -90,9 +90,9 @@ export default function Photography() {
                 Original frames across East Java, edited in Lightroom
               </h2>
               <p className="mt-3 text-base leading-relaxed text-ink-secondary">
-                Personal architectural, coastal, and night-sky studies captured between campus
-                work in Surabaya and coastal field visits in Bangkalan. Select any frame to inspect
-                it at full resolution.
+                Personal architectural, coastal, and night-sky studies captured across Surabaya,
+                Tuban, Bangkalan, and coastal East Java. Select any frame to inspect it at full
+                resolution.
               </p>
             </div>
 
