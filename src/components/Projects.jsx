@@ -1,5 +1,6 @@
 import { useState, useMemo } from 'react';
 import { FLAGSHIP_SYSTEMS, ACTIVE_SYSTEMS, DOMAIN_META } from '../data/portfolioData';
+import Reveal from './Reveal';
 
 const FILTERS = [
   { id: 'all', label: 'All systems' },
@@ -170,13 +171,11 @@ export default function Projects() {
           <div className="space-y-12">
             {filteredFlagships.length > 0 && (
               <div className="space-y-6">
-                {filteredFlagships.map((project) => {
+                {filteredFlagships.map((project, index) => {
                   const domain = DOMAIN_META[project.domain];
                   return (
-                    <article
-                      key={project.id}
-                      className="overflow-hidden rounded-lg border border-line-subtle bg-canvas"
-                    >
+                    <Reveal key={project.id} delay={index * 70}>
+                      <article className="editorial-hover-card overflow-hidden rounded-lg border border-line-subtle bg-canvas">
                       <div className="grid grid-cols-1 lg:grid-cols-12">
                         <div className="p-6 sm:p-8 lg:col-span-7">
                           <div className="mb-4 flex flex-wrap items-center gap-3 text-xs">
@@ -262,7 +261,8 @@ export default function Projects() {
                           </dl>
                         </div>
                       </div>
-                    </article>
+                      </article>
+                    </Reveal>
                   );
                 })}
               </div>

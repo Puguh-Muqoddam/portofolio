@@ -5,7 +5,7 @@
 - **Owner**: Puguh Muqoddam (Tech Lead for Organizational Systems and Policy, CEO and Technical Architect at Mubarak Miles Tour, Head of Legislation Department at BLM FEB UNAIR, Islamic Economics undergraduate at Universitas Airlangga).
 - **Visual Direction**: White-dominant editorial monograph inspired by Anthropic's calm typography, generous whitespace, and crisp structural hairlines, paired with three analogous complementary colors (`#87EBD5`, `#87CFEB`, `#879DEB`) mapped to Puguh's three work domains.
 - **Design Read**:
-  > Reading this as: Personal executive, systems engineering, and policy portfolio for institutional partners, recruiters, and B2B clients, in a white-dominant editorial monograph style with analogous domain accents, dial ENERGY 2 / RHYTHM 3 / MOTION 1.
+  > Reading this as: Personal executive, systems engineering, and policy portfolio for institutional partners, recruiters, and B2B clients, in a white-dominant editorial monograph style with analogous domain accents, dial ENERGY 2 / RHYTHM 3 / MOTION 2.
 
 ## 2. Three Liveliness Dials
 
@@ -20,8 +20,13 @@
     5. **Leadership, Education & Activity (`#leadership`)**: Native interactive disclosure accordion for reverse-chronological executive and organizational roles, a two-column academic and competition honours table, and the live GitHub Contribution Snake with explicit loading, loaded, and error states.
     6. **Published Work (`#publication`)**: Dedicated warm-paper monograph band highlighting the peer-reviewed 2026 journal article with direct DOI link.
     7. **Contact & Footer (`#contact`)**: Asymmetric closing contact strip with direct `mailto:` link, functional one-click Copy Email button (`aria-live="polite"`), verified external profile links, and a single-row hairline footer.
-- **MOTION: 1 (Hover & State Transitions Only)**
-  - Zero infinite typing loops, zero bouncing arrows, zero floating radial orbs, and zero stacked scroll fade-ups. Motion is restricted to crisp 150ms CSS transitions on hover, focus, theme switch, and disclosure panels, and disabled under `prefers-reduced-motion: reduce`.
+- **MOTION: 2 (Scroll-Reveal & Choreographed Editorial Transitions)**
+  - Upgraded from MOTION 1 at the owner's explicit request for purposeful motion and an Anthropic-style header morph.
+  - Four bounded motions, each with a clear UX purpose (R-19) and disabled under `prefers-reduced-motion: reduce` (R-39):
+    1. **Header Wordmark-to-Monogram Morph**: At the top of the page, the centered editorial wordmark `PUGUH MUQODDAM` (with the slanted `M` motif) introduces the author; once scrolled past 48px, it cross-fades cleanly (`300ms`) into the compact slanted `PM` SVG monogram so the sticky header stays lightweight.
+    2. **Scroll Reading Progress Hairline**: A `2px` analogous gradient rule (`#87EBD5` to `#87CFEB` to `#879DEB`) along the bottom of the header tracks reading position via `transform: scaleX()`.
+    3. **Single-Pass Editorial Reveal**: Section blocks enter once with a restrained `14px` upward glide (`480ms cubic-bezier(0.22, 1, 0.36, 1)`) via `IntersectionObserver`, never looping.
+    4. **Smooth Accordion & Interactive Tactility**: Leadership disclosures open/close smoothly via CSS `grid-template-rows` (`260ms`), flagship dossiers respond to hover with crisp border emphasis, and the three slanted strokes of the `PM` mark reveal the three analogous colors on hover.
 
 ## 3. Color System (WCAG AA Computed Ratios)
 
@@ -48,7 +53,7 @@ Active palette respects R-29 (neutrals + 3 analogous domain colors). Because `#8
 - **UI & Body Sans (`--font-sans`)**: `'Plus Jakarta Sans'`, system-ui, sans-serif. Chosen for crisp legibility across dense project metadata, tables, and Indonesian/English proper nouns (R-06, R-31).
 - **Technical Mono (`--font-mono`)**: `'IBM Plex Mono'`, ui-monospace, monospace. Restricted strictly to genuine identifiers such as DOIs, years, test counts, and statutory numbers, never used as decorative display headings (R-06, R-31).
 - **Icon Policy (R-04)**: Zero Lucide icon library defaults, zero AI sparkle/star/robot/orb glyphs, and zero emojis in UI headings or buttons. Only three minimal semantic inline SVGs are used (theme sun/moon glyph, external link mark on outbound URLs, and disclosure chevron), all marked `aria-hidden="true"`.
-- **Identity Motif**: A crisp 3-segment analogous horizontal rule (`#87EBD5` | `#87CFEB` | `#879DEB`) and matching solid `8px x 8px` domain square swatches linking every project and capability to its pillar.
+- **Identity Motif**: Custom slanted `PM` SVG monogram (editorial `P` paired with a three-part right-leaning `M` inspired by Anthropic's diagonal slash geometry and the owner's sketch), paired with a 3-segment analogous horizontal rule (`#87EBD5` | `#87CFEB` | `#879DEB`) and solid `8px x 8px` domain square swatches.
 
 ## 5. Content Integrity & Scope (R-17, R-18, R-23, R-36, R-38)
 

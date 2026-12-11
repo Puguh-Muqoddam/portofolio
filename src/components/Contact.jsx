@@ -1,5 +1,7 @@
 import { useState } from 'react';
 import { PROFILE } from '../data/portfolioData';
+import BrandMark from './BrandMark';
+import Reveal from './Reveal';
 
 export default function Contact() {
   const [copyStatus, setCopyStatus] = useState('');
@@ -22,7 +24,8 @@ export default function Contact() {
   return (
     <>
       <section id="contact" className="bg-canvas py-14 sm:py-20 lg:py-24">
-        <div className="editorial-container grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-start">
+        <Reveal>
+          <div className="editorial-container grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-start">
           <div className="lg:col-span-7">
             <p className="mb-2 font-mono text-xs font-medium uppercase tracking-wider text-ink-muted">
               Contact
@@ -105,6 +108,7 @@ export default function Contact() {
             </ul>
           </div>
         </div>
+        </Reveal>
       </section>
 
       <footer className="border-t border-line-subtle bg-canvas">
@@ -113,8 +117,11 @@ export default function Contact() {
           <span style={{ backgroundColor: 'var(--color-2)' }} />
           <span style={{ backgroundColor: 'var(--color-3)' }} />
         </div>
-        <div className="editorial-container flex flex-col gap-2 py-6 text-xs text-ink-muted sm:flex-row sm:items-center sm:justify-between">
-          <p>&copy; {new Date().getFullYear()} {PROFILE.name}. {PROFILE.location}.</p>
+        <div className="editorial-container flex flex-col gap-3 py-6 text-xs text-ink-muted sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex items-center gap-3">
+            <BrandMark className="h-5 w-auto text-ink-primary" colorizeOnHover={false} />
+            <p>&copy; {new Date().getFullYear()} {PROFILE.name}. {PROFILE.location}.</p>
+          </div>
           <p className="font-serif italic text-ink-secondary">{PROFILE.motto}</p>
         </div>
       </footer>

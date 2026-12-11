@@ -1,6 +1,13 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32">
-  <rect width="32" height="32" rx="6" fill="#141413" />
-  <rect x="6" y="7" width="5" height="18" rx="1" fill="#87EBD5" />
-  <rect x="13.5" y="7" width="5" height="18" rx="1" fill="#87CFEB" />
-  <rect x="21" y="7" width="5" height="18" rx="1" fill="#879DEB" />
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <rect width="64" height="64" rx="12" fill="#141413" />
+  <g transform="translate(6, 16)">
+    <path
+      d="M1.5 5 H13.2 C17.8 5 20.6 7.4 20.6 11.6 C20.6 15.8 17.8 18.2 13.2 18.2 H8.1 V25.1 H11.0 V27 H1.5 V25.1 H4.0 V6.9 H1.5 V5 Z M8.1 7.6 V15.5 H12.6 C15.1 15.5 16.4 14.1 16.4 11.6 C16.4 9.0 15.1 7.6 12.6 7.6 H8.1 Z"
+      fill="#F4F4F0"
+      fill-rule="evenodd"
+    />
+    <polygon points="24,5 33.5,27 24,27" fill="#87EBD5" />
+    <polygon points="27.4,5 31.7,5 41.2,27 36.9,27" fill="#87CFEB" />
+    <polygon points="35.2,5 39.5,5 49.0,27 44.7,27" fill="#879DEB" />
+  </g>
 </svg>

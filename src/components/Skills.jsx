@@ -1,4 +1,5 @@
 import { CAPABILITY_PILLARS, TOOLKIT_GROUPS, DOMAIN_META } from '../data/portfolioData';
+import Reveal from './Reveal';
 
 export default function Skills() {
   return (
@@ -32,10 +33,11 @@ export default function Skills() {
 
         <div className="lg:col-span-8">
           <div className="divide-y divide-line-subtle border-t border-line-subtle">
-            {CAPABILITY_PILLARS.map((pillar) => {
+            {CAPABILITY_PILLARS.map((pillar, index) => {
               const domain = DOMAIN_META[pillar.domain];
               return (
-                <div key={pillar.title} className="py-7 first:pt-6">
+                <Reveal key={pillar.title} delay={index * 60}>
+                  <div className="py-7 first:pt-6">
                   <div className="mb-2 flex items-center gap-2.5">
                     <span
                       className="h-2.5 w-2.5 shrink-0 rounded-[2px]"
@@ -63,7 +65,8 @@ export default function Skills() {
                       </li>
                     ))}
                   </ul>
-                </div>
+                  </div>
+                </Reveal>
               );
             })}
           </div>

@@ -1,4 +1,5 @@
 import { PUBLICATION } from '../data/portfolioData';
+import Reveal from './Reveal';
 
 export default function Publication() {
   return (
@@ -17,7 +18,8 @@ export default function Publication() {
             </h2>
           </div>
 
-          <article className="rounded-lg border border-line-subtle bg-canvas p-6 sm:p-8 lg:col-span-8">
+          <Reveal delay={70} className="lg:col-span-8">
+            <article className="editorial-hover-card rounded-lg border border-line-subtle bg-canvas p-6 sm:p-8">
             <div className="mb-3 flex flex-wrap items-center gap-3 text-xs">
               <span
                 className="inline-flex items-center gap-1.5 rounded-[4px] px-2.5 py-1 font-medium text-ink-primary"
@@ -67,7 +69,8 @@ export default function Publication() {
                 </svg>
               </a>
             </div>
-          </article>
+            </article>
+          </Reveal>
         </div>
       </div>
     </section>

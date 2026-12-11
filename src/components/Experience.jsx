@@ -6,6 +6,7 @@ import {
   DOMAIN_META,
   PROFILE,
 } from '../data/portfolioData';
+import Reveal from './Reveal';
 
 export default function Experience({ isDarkMode }) {
   const [openIds, setOpenIds] = useState(['mubarak-miles', 'blm-feb-unair']);
@@ -118,31 +119,38 @@ export default function Experience({ isDarkMode }) {
                     </button>
                   </h3>
 
-                  {isOpen && (
-                    <div id={panelId} className="pb-6 pl-6 pr-2 sm:pl-9 sm:pr-4">
-                      <p className="mb-3 font-mono text-xs text-ink-muted sm:hidden">
-                        {group.period}
-                      </p>
-                      <ul className="space-y-2.5 text-sm leading-relaxed text-ink-secondary">
-                        {group.highlights.map((bullet) => (
-                          <li key={bullet} className="flex items-start gap-3">
-                            <span
-                              className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-ink-muted"
-                              aria-hidden="true"
-                            />
-                            <span>{bullet}</span>
-                          </li>
-                        ))}
-                      </ul>
+                  <div
+                    id={panelId}
+                    aria-hidden={!isOpen}
+                    className={`accordion-grid ${isOpen ? 'is-open' : ''}`}
+                  >
+                    <div className="accordion-inner">
+                      <div className="pb-6 pl-6 pr-2 sm:pl-9 sm:pr-4">
+                        <p className="mb-3 font-mono text-xs text-ink-muted sm:hidden">
+                          {group.period}
+                        </p>
+                        <ul className="space-y-2.5 text-sm leading-relaxed text-ink-secondary">
+                          {group.highlights.map((bullet) => (
+                            <li key={bullet} className="flex items-start gap-3">
+                              <span
+                                className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-ink-muted"
+                                aria-hidden="true"
+                              />
+                              <span>{bullet}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
                     </div>
-                  )}
+                  </div>
                 </div>
               );
             })}
           </div>
         </div>
 
-        <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
+        <Reveal>
+          <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
           <div className="rounded-lg border border-line-subtle bg-paper p-6 sm:p-7 lg:col-span-6">
             <p className="mb-2 font-mono text-xs font-medium uppercase tracking-wider text-ink-muted">
               Education & Credentials
@@ -200,6 +208,7 @@ export default function Experience({ isDarkMode }) {
             </ul>
           </div>
         </div>
+        </Reveal>
 
         <div className="rounded-lg border border-line-subtle bg-paper p-5 sm:p-7">
           <div className="mb-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
