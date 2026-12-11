@@ -186,20 +186,6 @@ export const ACTIVE_SYSTEMS = [
     liveUrl: null,
     repoUrl: 'https://github.com/Puguh-Muqoddam/blm-feb-unair-web',
   },
-  {
-    id: 'creative-code-tooling',
-    title: 'Creative Code & Workflow Automation',
-    subtitle: 'Programmatic Video, Mind-Map Visualization, and MCP Tooling',
-    domain: 'engineering',
-    year: '2026',
-    status: 'Internal Tooling',
-    summary:
-      'A suite of focused developer tools built alongside primary web platforms: frame-accurate 9:16 motion graphics rendered programmatically with Remotion, an interactive D3.js sketchnote mind-map generator skill, automated LinkedIn REST API and Playwright browser workflows, and this open-source editorial portfolio.',
-    tags: ['Remotion', 'D3.js', 'Playwright', 'Python', 'React', 'Vite'],
-    liveUrl: 'https://portofolio-rose-ten-34.vercel.app',
-    liveLabel: 'Live portfolio',
-    repoUrl: 'https://github.com/Puguh-Muqoddam/portofolio',
-  },
 ];
 
 export const CAPABILITY_PILLARS = [
@@ -212,7 +198,7 @@ export const CAPABILITY_PILLARS = [
       'Next.js 16 (App Router and React Server Components), React 19, TypeScript strict mode, Tailwind CSS v4',
       'Relational data modeling and migrations with Prisma 7 and Supabase PostgreSQL',
       'Serverless deployment on Cloudflare Workers with Hyperdrive connection pooling and Turnstile protection',
-      'Automated test suites with Vitest, Playwright browser workflows, and programmatic media with Remotion and D3.js',
+      'Automated test suites with Vitest and ESLint static analysis for production reliability',
     ],
   },
   {
@@ -260,8 +246,8 @@ export const TOOLKIT_GROUPS = [
     ],
   },
   {
-    label: 'Testing, Analytics & Media',
-    items: ['Vitest', 'Playwright', 'RStudio', 'Gretl', 'Bruno', 'Remotion', 'D3.js', 'Git & GitHub'],
+    label: 'Testing, Analytics & Version Control',
+    items: ['Vitest', 'RStudio', 'Gretl', 'Bruno', 'Git & GitHub'],
   },
   {
     label: 'Operations & Documentation',

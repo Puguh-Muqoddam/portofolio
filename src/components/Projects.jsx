@@ -78,7 +78,7 @@ export default function Projects() {
               Selected Systems
             </p>
             <h2 className="section-title text-ink-primary">
-              Production platforms, legal repositories, and tooling
+              Production platforms, legal repositories, and community portals
             </h2>
             <p className="mt-3 text-base leading-relaxed text-ink-secondary">
               Every project below is built to solve an institutional, commercial, or community workflow
@@ -295,10 +295,10 @@ export default function Projects() {
             {filteredActive.length > 0 && (
               <div>
                 <h3 className="mb-5 font-mono text-xs font-medium uppercase tracking-wider text-ink-muted">
-                  Additional Platforms, Community Systems & Tooling
+                  Additional Platforms & Community Systems
                 </h3>
 
-                <div className="grid grid-cols-1 gap-x-8 gap-y-2 border-t border-line-subtle md:grid-cols-2 2xl:grid-cols-3">
+                <div className="grid grid-cols-1 gap-x-8 gap-y-2 border-t border-line-subtle md:grid-cols-2">
                   {filteredActive.map((project, index) => {
                     const domain = DOMAIN_META[project.domain];
                     const isLastOddMd =
@@ -306,8 +306,8 @@ export default function Projects() {
                     return (
                       <Reveal
                         key={project.id}
-                        delay={(index % 3) * 85}
-                        className={isLastOddMd ? 'md:col-span-2 2xl:col-span-1' : ''}
+                        delay={(index % 2) * 85}
+                        className={isLastOddMd ? 'md:col-span-2' : ''}
                       >
                         <article className="flex h-full flex-col justify-between border-b border-line-subtle py-6">
                         <div>
