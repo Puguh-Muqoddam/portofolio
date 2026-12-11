@@ -255,6 +255,59 @@ html.dark {
     background: linear-gradient(90deg, var(--color-1) 0%, var(--color-2) 50%, var(--color-3) 100%);
     transition: transform 80ms linear;
   }
+
+  .pm-morph-wordmark {
+    display: inline-flex;
+    align-items: center;
+    line-height: 1;
+    transition: transform 380ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .pm-morph-wordmark[data-scrolled="true"] {
+    transform: scale(1.12);
+  }
+
+  .pm-collapse-seg {
+    display: inline-flex;
+    align-items: center;
+    overflow: hidden;
+    white-space: nowrap;
+    max-width: var(--seg-max);
+    opacity: 1;
+    transition:
+      max-width 420ms cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 220ms cubic-bezier(0.22, 1, 0.36, 1),
+      padding 420ms cubic-bezier(0.22, 1, 0.36, 1),
+      transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .pm-collapse-middle {
+    --seg-max: 96px;
+    padding-left: 0.08em;
+    padding-right: 0.48em;
+  }
+
+  .pm-collapse-tail {
+    --seg-max: 136px;
+    padding-left: 0.08em;
+  }
+
+  .pm-morph-wordmark[data-scrolled="true"] .pm-collapse-seg {
+    max-width: 0px;
+    opacity: 0;
+    padding-left: 0;
+    padding-right: 0;
+    transform: translateX(-4px);
+  }
+
+  .pm-anchor-m {
+    transition: margin-left 420ms cubic-bezier(0.22, 1, 0.36, 1);
+    margin-left: 0px;
+  }
+
+  .pm-morph-wordmark[data-scrolled="true"] .pm-anchor-m {
+    margin-left: 3px;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

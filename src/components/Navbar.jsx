@@ -1,6 +1,5 @@
 import { useState, useEffect, useRef } from 'react';
 import { PROFILE } from '../data/portfolioData';
-import BrandMark from './BrandMark';
 
 const LEFT_LINKS = [
   { name: 'Work', href: '#work' },
@@ -15,19 +14,38 @@ const RIGHT_LINKS = [
 
 const ALL_LINKS = [...LEFT_LINKS, ...RIGHT_LINKS];
 
-function SlantedInlineM() {
+function AnchorP() {
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
-      viewBox="0 0 28 24"
-      width="20"
+      viewBox="0 0 21 24"
+      width="15"
       height="17"
       aria-hidden="true"
-      className="brand-pm-mark brand-pm-interactive mx-[1px] inline-block align-[-0.1em]"
+      className="brand-pm-mark shrink-0"
     >
-      <polygon className="pm-stroke-1" points="1,2 10.2,22 1,22" fill="currentColor" />
-      <polygon className="pm-stroke-2" points="4.3,2 8.4,2 17.6,22 13.5,22" fill="currentColor" />
-      <polygon className="pm-stroke-3" points="11.9,2 16.0,2 25.2,22 21.1,22" fill="currentColor" />
+      <path
+        d="M1 2 H12.4 C17.1 2 19.9 4.5 19.9 8.7 C19.9 12.9 17.1 15.4 12.4 15.4 H7.3 V20.1 H10.2 V22 H1 V20.1 H3.5 V3.9 H1 V2 Z M7.3 4.6 V12.7 H11.8 C14.3 12.7 15.6 11.3 15.6 8.7 C15.6 6.1 14.3 4.6 11.8 4.6 H7.3 Z"
+        fill="currentColor"
+        fillRule="evenodd"
+      />
+    </svg>
+  );
+}
+
+function AnchorSlantedM() {
+  return (
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      viewBox="0 0 27 24"
+      width="19"
+      height="17"
+      aria-hidden="true"
+      className="brand-pm-mark brand-pm-interactive pm-anchor-m shrink-0"
+    >
+      <polygon className="pm-stroke-1" points="1,2 10.5,22 1,22" fill="currentColor" />
+      <polygon className="pm-stroke-2" points="4.4,2 8.7,2 18.2,22 13.9,22" fill="currentColor" />
+      <polygon className="pm-stroke-3" points="12.2,2 16.5,2 26.0,22 21.7,22" fill="currentColor" />
     </svg>
   );
 }
@@ -81,7 +99,11 @@ export default function Navbar({ isDarkMode, toggleTheme }) {
   }, [isMenuOpen]);
 
   return (
-    <header className="sticky top-0 z-50 border-b border-line-subtle bg-canvas transition-colors duration-200">
+    <header
+      className={`sticky top-0 z-50 bg-canvas transition-colors duration-200 ${
+        isScrolled ? 'border-b border-line-subtle' : 'border-b border-transparent'
+      }`}
+    >
       <div className="editorial-container relative flex h-16 items-center justify-between gap-3">
         {/* Desktop Left Navigation */}
         <nav aria-label="Primary" className="hidden items-center gap-1.5 lg:flex">
@@ -99,36 +121,21 @@ export default function Navbar({ isDarkMode, toggleTheme }) {
           </ul>
         </nav>
 
-        {/* Centered Anthropic-style Morphing Wordmark / Slanted PM Monogram */}
+        {/* Centered Anthropic-style Kinetic Letter-Collapse Wordmark -> PM Monogram */}
         <a
           href="#top"
           aria-label={`${PROFILE.name}, back to top`}
-          className="brand-pm-trigger relative inline-flex min-h-[44px] items-center justify-start lg:absolute lg:left-1/2 lg:-translate-x-1/2 lg:justify-center"
+          className="brand-pm-trigger inline-flex min-h-[44px] items-center text-ink-primary lg:absolute lg:left-1/2 lg:-translate-x-1/2"
         >
-          {/* Full Wordmark (visible at top of page on desktop, compact text on mobile) */}
           <span
             aria-hidden="true"
-            className={`inline-flex items-center font-sans text-sm font-bold uppercase tracking-[0.14em] text-ink-primary transition-all duration-300 ease-out sm:text-[15px] ${
-              isScrolled
-                ? 'pointer-events-none -translate-y-1.5 scale-90 opacity-0'
-                : 'translate-y-0 scale-100 opacity-100'
-            }`}
+            data-scrolled={isScrolled}
+            className="pm-morph-wordmark font-sans text-[15px] font-bold uppercase tracking-[0.14em] text-ink-primary sm:text-[16px]"
           >
-            <span>PUGUH&nbsp;</span>
-            <SlantedInlineM />
-            <span>UQODDAM</span>
-          </span>
-
-          {/* Slanted PM Monogram (morphs smoothly into view on scroll) */}
-          <span
-            aria-hidden="true"
-            className={`absolute left-0 inline-flex items-center transition-all duration-300 ease-out lg:left-1/2 lg:-translate-x-1/2 ${
-              isScrolled
-                ? 'translate-y-0 scale-100 opacity-100'
-                : 'pointer-events-none translate-y-1.5 scale-90 opacity-0'
-            }`}
-          >
-            <BrandMark className="h-7 w-auto text-ink-primary" />
+            <AnchorP />
+            <span className="pm-collapse-seg pm-collapse-middle">UGUH</span>
+            <AnchorSlantedM />
+            <span className="pm-collapse-seg pm-collapse-tail">UQODDAM</span>
           </span>
         </a>
 

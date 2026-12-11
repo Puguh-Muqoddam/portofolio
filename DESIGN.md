@@ -23,7 +23,7 @@
 - **MOTION: 2 (Scroll-Reveal & Choreographed Editorial Transitions)**
   - Upgraded from MOTION 1 at the owner's explicit request for purposeful motion and an Anthropic-style header morph.
   - Four bounded motions, each with a clear UX purpose (R-19) and disabled under `prefers-reduced-motion: reduce` (R-39):
-    1. **Header Wordmark-to-Monogram Morph**: At the top of the page, the centered editorial wordmark `PUGUH MUQODDAM` (with the slanted `M` motif) introduces the author; once scrolled past 48px, it cross-fades cleanly (`300ms`) into the compact slanted `PM` SVG monogram so the sticky header stays lightweight.
+    1. **Header Kinetic Letter-Collapse Morph**: At the top of the page, `PUGUH MUQODDAM` is rendered with the architectural `P` and slanted `M` anchors in place; once scrolled past 48px, the intermediate (`UGUH`) and trailing (`UQODDAM`) segments collapse horizontally (`max-width: 0`, `opacity: 0`, `420ms cubic-bezier(0.22, 1, 0.36, 1)`) so `P` and slanted `M` glide together into the centered `PM` monogram, mirroring Anthropic's `ANTHROP\C` to `A\` choreography.
     2. **Scroll Reading Progress Hairline**: A `2px` analogous gradient rule (`#87EBD5` to `#87CFEB` to `#879DEB`) along the bottom of the header tracks reading position via `transform: scaleX()`.
     3. **Single-Pass Editorial Reveal**: Section blocks enter once with a restrained `14px` upward glide (`480ms cubic-bezier(0.22, 1, 0.36, 1)`) via `IntersectionObserver`, never looping.
     4. **Smooth Accordion & Interactive Tactility**: Leadership disclosures open/close smoothly via CSS `grid-template-rows` (`260ms`), flagship dossiers respond to hover with crisp border emphasis, and the three slanted strokes of the `PM` mark reveal the three analogous colors on hover.
