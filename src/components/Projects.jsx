@@ -1,135 +1,369 @@
-import { motion } from 'framer-motion';
-import { ExternalLink, FolderGit2, Sparkles } from 'lucide-react';
+import { useState, useMemo } from 'react';
+import { FLAGSHIP_SYSTEMS, ACTIVE_SYSTEMS, DOMAIN_META } from '../data/portfolioData';
+
+const FILTERS = [
+  { id: 'all', label: 'All systems' },
+  { id: 'governance', label: DOMAIN_META.governance.label },
+  { id: 'economics', label: DOMAIN_META.economics.label },
+  { id: 'engineering', label: DOMAIN_META.engineering.label },
+];
+
+function ExternalMark() {
+  return (
+    <svg
+      width="12"
+      height="12"
+      viewBox="0 0 16 16"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.6"
+      aria-hidden="true"
+      className="shrink-0"
+    >
+      <path d="M6 3h7v7M13 3L5 11" />
+    </svg>
+  );
+}
+
+function matchesProject(item, selectedDomain, normalizedQuery) {
+  const domainPass = selectedDomain === 'all' || item.domain === selectedDomain;
+  if (!domainPass) return false;
+  if (!normalizedQuery) return true;
+
+  const haystack = [
+    item.title,
+    item.subtitle,
+    item.summary,
+    item.status,
+    ...item.tags,
+  ]
+    .join(' ')
+    .toLowerCase();
+
+  return haystack.includes(normalizedQuery);
+}
 
 export default function Projects() {
-  const projects = [
-    {
-      title: 'JDIH BLM FEB UNAIR',
-      category: 'Legal Tech & Institutional System',
-      description: 'Jaringan Dokumentasi dan Informasi Hukum for student parliament (Parlemen Cakrasena 2026). Digitalizes all student legislative products, decrees, and constitutional amendments with comprehensive search, category filtering, and direct document downloads.',
-      tech: ['Next.js 16', 'React 19', 'TypeScript', 'Prisma 7', 'PostgreSQL', 'Cloudflare Workers'],
-      github: 'https://github.com/Puguh-Muqoddam/jdih-blm-febunair',
-      featured: true,
-      highlight: 'Official Legislative System'
-    },
-    {
-      title: 'Mubarak Miles Tour (B2B)',
-      category: 'Enterprise Travel & Tourism Platform',
-      description: 'Production B2B travel management platform designed for pilgrimage & religious tourism groups (Majelis Taklim, Pesantren, Foundations, and Schools). Features high-contrast accessible design (WCAG AA) and high-performance serverless backend.',
-      tech: ['Next.js 16', 'TypeScript', 'Tailwind CSS v4', 'Prisma 7', 'Supabase', 'Vitest'],
-      github: 'https://github.com/Puguh-Muqoddam/website-MubarakMilesTour',
-      featured: true,
-      highlight: 'Production B2B Web App'
-    },
-    {
-      title: 'Portal Resmi BLM FEB UNAIR',
-      category: 'Civic Governance Portal',
-      description: 'The official digital front of the student parliament. Integrates Bank Aspirasi for direct student voice collection, interactive legal product repositories, and facility booking management.',
-      tech: ['HTML5', 'CSS3', 'JavaScript', 'Responsive UI'],
-      github: 'https://github.com/Puguh-Muqoddam/blm-feb-unair-web',
-      featured: false,
-      highlight: 'Civic Aspiration Portal'
-    },
-    {
-      title: 'Personal Portfolio & Interactive CV',
-      category: 'Personal Brand & Showcase',
-      description: 'Corporate-grade single page application inspired by Rheinmetall aesthetics. Features dark/light mode persistence, dynamic role typing animation, and modular responsive architecture.',
-      tech: ['React', 'Vite', 'Tailwind CSS v3', 'Framer Motion'],
-      github: 'https://github.com/Puguh-Muqoddam/portofolio',
-      featured: false,
-      highlight: 'Corporate Aesthetic'
-    }
-  ];
+  const [selectedDomain, setSelectedDomain] = useState('all');
+  const [query, setQuery] = useState('');
+
+  const normalizedQuery = query.trim().toLowerCase();
+
+  const filteredFlagships = useMemo(
+    () => FLAGSHIP_SYSTEMS.filter((item) => matchesProject(item, selectedDomain, normalizedQuery)),
+    [selectedDomain, normalizedQuery]
+  );
+
+  const filteredActive = useMemo(
+    () => ACTIVE_SYSTEMS.filter((item) => matchesProject(item, selectedDomain, normalizedQuery)),
+    [selectedDomain, normalizedQuery]
+  );
+
+  const totalMatches = filteredFlagships.length + filteredActive.length;
+  const totalSystems = FLAGSHIP_SYSTEMS.length + ACTIVE_SYSTEMS.length;
+
+  const resetFilters = () => {
+    setSelectedDomain('all');
+    setQuery('');
+  };
 
   return (
-    <section id="projects" className="py-20 bg-slate-50 dark:bg-slate-900/40">
-      <div className="section-container">
-        <h2 className="heading-secondary">
-          <span className="text-brand-blue">03.</span> Featured Systems & Projects
-        </h2>
+    <section id="work" className="border-b border-line-subtle bg-canvas py-14 sm:py-20 lg:py-24">
+      <div className="editorial-container">
+        <div className="mb-10 flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+          <div className="max-w-2xl">
+            <p className="mb-2 font-mono text-xs font-medium uppercase tracking-wider text-ink-muted">
+              Selected Systems
+            </p>
+            <h2 className="section-title text-ink-primary">
+              Production platforms, legal repositories, and tooling
+            </h2>
+            <p className="mt-3 text-base leading-relaxed text-ink-secondary">
+              Every project below is built to solve an institutional, commercial, or community workflow
+              problem, with source links shown only for public repositories.
+            </p>
+          </div>
 
-        <p className="text-slate-600 dark:text-slate-400 max-w-2xl mb-12 text-base md:text-lg">
-          A selection of production-grade digital platforms, legal-tech systems, and web applications I have architected and built.
-        </p>
-
-        <div className="grid md:grid-cols-2 gap-8">
-          {projects.map((project, index) => (
-            <motion.div
-              key={index}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.4, delay: index * 0.1 }}
-              className={`card flex flex-col justify-between relative group hover:border-brand-blue/60 hover:-translate-y-1 transition-all duration-300 ${
-                project.featured ? 'border-brand-blue/30 shadow-md shadow-brand-blue/5' : ''
-              }`}
+          <search
+            aria-label="Filter projects"
+            className="w-full max-w-md lg:w-auto lg:min-w-[320px]"
+          >
+            <label
+              htmlFor="system-search"
+              className="mb-1.5 block text-xs font-medium text-ink-muted"
             >
-              <div>
-                <div className="flex items-center justify-between mb-4">
-                  <div className="flex items-center gap-2">
-                    <FolderGit2 className="text-brand-blue" size={24} />
-                    <span className="text-xs font-mono font-semibold tracking-wider text-brand-blue uppercase">
-                      {project.category}
-                    </span>
-                  </div>
-                  <div className="flex items-center gap-3">
-                    <a
-                      href={project.github}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="text-slate-500 hover:text-brand-blue transition-colors p-1"
-                      aria-label={`${project.title} GitHub repository`}
-                    >
-                      <svg
-                        xmlns="http://www.w3.org/2000/svg"
-                        width="20"
-                        height="20"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth="2"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                      >
-                        <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4" />
-                        <path d="M9 18c-4.51 2-5-2-7-2" />
-                      </svg>
-                    </a>
-                  </div>
-                </div>
-
-                <div className="mb-2 flex items-center gap-2">
-                  <h3 className="text-2xl font-bold text-slate-900 dark:text-white group-hover:text-brand-blue transition-colors">
-                    {project.title}
-                  </h3>
-                  {project.featured && (
-                    <span className="inline-flex items-center gap-1 text-[11px] font-mono px-2 py-0.5 rounded-full bg-brand-blue/10 text-brand-blue border border-brand-blue/20">
-                      <Sparkles size={12} />
-                      Featured
-                    </span>
-                  )}
-                </div>
-
-                <p className="text-slate-600 dark:text-slate-400 text-sm md:text-base leading-relaxed mb-6">
-                  {project.description}
-                </p>
-              </div>
-
-              <div>
-                <div className="flex flex-wrap gap-2 pt-4 border-t border-slate-200 dark:border-slate-800">
-                  {project.tech.map((t, i) => (
-                    <span
-                      key={i}
-                      className="text-xs font-mono px-2.5 py-1 rounded-md bg-slate-200/60 dark:bg-slate-800 text-slate-700 dark:text-slate-300"
-                    >
-                      {t}
-                    </span>
-                  ))}
-                </div>
-              </div>
-            </motion.div>
-          ))}
+              Search by project name or stack
+            </label>
+            <div className="flex gap-2">
+              <input
+                id="system-search"
+                type="search"
+                value={query}
+                onChange={(event) => setQuery(event.target.value)}
+                placeholder="Next.js, Cloudflare, RStudio..."
+                className="min-h-[44px] w-full rounded-md border border-line-strong bg-canvas px-3 text-sm text-ink-primary placeholder:text-ink-muted"
+              />
+              {query && (
+                <button
+                  type="button"
+                  onClick={() => setQuery('')}
+                  className="min-h-[44px] shrink-0 rounded-md border border-line-strong bg-paper px-3 text-sm font-medium text-ink-primary hover:bg-canvas"
+                >
+                  Clear
+                </button>
+              )}
+            </div>
+          </search>
         </div>
+
+        <div className="mb-8 flex flex-wrap items-center justify-between gap-4 border-b border-line-subtle pb-5">
+          <div className="flex flex-wrap gap-2" role="group" aria-label="Filter by domain">
+            {FILTERS.map((filter) => {
+              const isSelected = selectedDomain === filter.id;
+              const domainInfo = DOMAIN_META[filter.id];
+
+              return (
+                <button
+                  key={filter.id}
+                  type="button"
+                  aria-pressed={isSelected}
+                  onClick={() => setSelectedDomain(filter.id)}
+                  className={`inline-flex min-h-[44px] items-center gap-2 rounded-md border px-3.5 text-sm font-medium transition-colors ${
+                    isSelected
+                      ? 'border-ink-primary bg-ink-primary text-canvas'
+                      : 'border-line-strong bg-canvas text-ink-primary hover:bg-paper'
+                  }`}
+                >
+                  {domainInfo && (
+                    <span
+                      className="h-2.5 w-2.5 shrink-0 rounded-[2px]"
+                      style={{ backgroundColor: domainInfo.swatch }}
+                      aria-hidden="true"
+                    />
+                  )}
+                  <span>{filter.label}</span>
+                </button>
+              );
+            })}
+          </div>
+
+          <p role="status" aria-live="polite" className="font-mono text-xs text-ink-muted">
+            Showing {totalMatches} of {totalSystems} systems
+          </p>
+        </div>
+
+        {totalMatches === 0 ? (
+          <div className="rounded-lg border border-line-subtle bg-paper px-6 py-10 text-center">
+            <h3 className="font-serif text-xl font-medium text-ink-primary">
+              No systems match your current filter
+            </h3>
+            <p className="mx-auto mt-2 max-w-md text-sm text-ink-secondary">
+              {query
+                ? `No entries matched "${query}" in the selected domain.`
+                : 'No entries are available for the selected domain.'}
+            </p>
+            <button type="button" onClick={resetFilters} className="btn-secondary mt-5">
+              Reset filters
+            </button>
+          </div>
+        ) : (
+          <div className="space-y-12">
+            {filteredFlagships.length > 0 && (
+              <div className="space-y-6">
+                {filteredFlagships.map((project) => {
+                  const domain = DOMAIN_META[project.domain];
+                  return (
+                    <article
+                      key={project.id}
+                      className="overflow-hidden rounded-lg border border-line-subtle bg-canvas"
+                    >
+                      <div className="grid grid-cols-1 lg:grid-cols-12">
+                        <div className="p-6 sm:p-8 lg:col-span-7">
+                          <div className="mb-4 flex flex-wrap items-center gap-3 text-xs">
+                            <span
+                              className="inline-flex items-center gap-1.5 rounded-[4px] px-2.5 py-1 font-medium text-ink-primary"
+                              style={{ backgroundColor: domain.tint }}
+                            >
+                              <span
+                                className="h-2 w-2 rounded-[1px]"
+                                style={{ backgroundColor: domain.swatch }}
+                                aria-hidden="true"
+                              />
+                              {domain.label}
+                            </span>
+                            <span className="font-mono text-ink-muted">
+                              {project.year} / {project.status}
+                            </span>
+                          </div>
+
+                          <h3 className="font-serif text-2xl font-medium text-ink-primary sm:text-[1.75rem]">
+                            {project.title}
+                          </h3>
+                          <p className="mt-1 text-sm font-medium text-ink-secondary">
+                            {project.subtitle}
+                          </p>
+
+                          <p className="mt-4 text-sm leading-relaxed text-ink-secondary sm:text-base">
+                            {project.summary}
+                          </p>
+
+                          <div className="mt-5 flex flex-wrap gap-1.5">
+                            {project.tags.map((tag) => (
+                              <span
+                                key={tag}
+                                className="rounded-[4px] border border-line-subtle bg-paper px-2.5 py-1 font-mono text-xs text-ink-secondary"
+                              >
+                                {tag}
+                              </span>
+                            ))}
+                          </div>
+
+                          <div className="mt-6 flex flex-wrap gap-3">
+                            {project.liveUrl && (
+                              <a
+                                href={project.liveUrl}
+                                target="_blank"
+                                rel="noreferrer"
+                                className="btn-primary gap-2"
+                              >
+                                <span>{project.liveLabel}</span>
+                                <ExternalMark />
+                              </a>
+                            )}
+                            {project.repoUrl && (
+                              <a
+                                href={project.repoUrl}
+                                target="_blank"
+                                rel="noreferrer"
+                                className="btn-secondary gap-2"
+                              >
+                                <span>Source on GitHub</span>
+                                <ExternalMark />
+                              </a>
+                            )}
+                          </div>
+                        </div>
+
+                        <div className="border-t border-line-subtle bg-paper p-6 sm:p-8 lg:col-span-5 lg:border-l lg:border-t-0">
+                          <h4 className="mb-4 font-mono text-xs font-medium uppercase tracking-wider text-ink-muted">
+                            Technical Specification
+                          </h4>
+                          <dl className="divide-y divide-line-subtle">
+                            {project.specs.map((spec) => (
+                              <div key={spec.label} className="py-3.5 first:pt-0 last:pb-0">
+                                <dt className="text-xs font-semibold uppercase tracking-wide text-ink-muted">
+                                  {spec.label}
+                                </dt>
+                                <dd className="mt-1 text-sm leading-relaxed text-ink-primary">
+                                  {spec.value}
+                                </dd>
+                              </div>
+                            ))}
+                          </dl>
+                        </div>
+                      </div>
+                    </article>
+                  );
+                })}
+              </div>
+            )}
+
+            {filteredActive.length > 0 && (
+              <div>
+                <h3 className="mb-5 font-mono text-xs font-medium uppercase tracking-wider text-ink-muted">
+                  Additional Platforms, Community Systems & Tooling
+                </h3>
+
+                <div className="grid grid-cols-1 gap-x-8 gap-y-2 border-t border-line-subtle md:grid-cols-2">
+                  {filteredActive.map((project, index) => {
+                    const domain = DOMAIN_META[project.domain];
+                    const isLastOdd =
+                      filteredActive.length % 2 === 1 && index === filteredActive.length - 1;
+                    return (
+                      <article
+                        key={project.id}
+                        className={`flex flex-col justify-between border-b border-line-subtle py-6 ${
+                          isLastOdd ? 'md:col-span-2' : ''
+                        }`}
+                      >
+                        <div>
+                          <div className="mb-2.5 flex flex-wrap items-center justify-between gap-2 text-xs">
+                            <span className="inline-flex items-center gap-1.5 font-medium text-ink-primary">
+                              <span
+                                className="h-2 w-2 rounded-[1px]"
+                                style={{ backgroundColor: domain.swatch }}
+                                aria-hidden="true"
+                              />
+                              {domain.label}
+                            </span>
+                            <span className="font-mono text-ink-muted">
+                              {project.year} / {project.status}
+                            </span>
+                          </div>
+
+                          <h4 className="font-serif text-xl font-medium text-ink-primary">
+                            {project.title}
+                          </h4>
+                          <p className="mt-0.5 text-sm font-medium text-ink-muted">
+                            {project.subtitle}
+                          </p>
+                          <p className="mt-3 text-sm leading-relaxed text-ink-secondary">
+                            {project.summary}
+                          </p>
+                        </div>
+
+                        <div className="mt-5 space-y-3">
+                          <p className="font-mono text-xs text-ink-muted">
+                            {project.tags.join(' · ')}
+                          </p>
+
+                          <div className="flex flex-wrap items-center gap-4 text-sm font-medium">
+                            {project.liveUrl && (
+                              <a
+                                href={project.liveUrl}
+                                target="_blank"
+                                rel="noreferrer"
+                                className="inline-flex min-h-[44px] items-center gap-1.5 text-ink-primary underline decoration-line-strong underline-offset-4 hover:decoration-ink-primary"
+                              >
+                                <span>{project.liveLabel}</span>
+                                <ExternalMark />
+                              </a>
+                            )}
+                            {project.secondaryUrl && (
+                              <a
+                                href={project.secondaryUrl}
+                                target="_blank"
+                                rel="noreferrer"
+                                className="inline-flex min-h-[44px] items-center gap-1.5 text-ink-primary underline decoration-line-strong underline-offset-4 hover:decoration-ink-primary"
+                              >
+                                <span>{project.secondaryLabel}</span>
+                                <ExternalMark />
+                              </a>
+                            )}
+                            {project.repoUrl && (
+                              <a
+                                href={project.repoUrl}
+                                target="_blank"
+                                rel="noreferrer"
+                                className="inline-flex min-h-[44px] items-center gap-1.5 text-ink-primary underline decoration-line-strong underline-offset-4 hover:decoration-ink-primary"
+                              >
+                                <span>GitHub repo</span>
+                                <ExternalMark />
+                              </a>
+                            )}
+                            {!project.liveUrl && !project.repoUrl && project.note && (
+                              <span className="text-xs text-ink-muted">{project.note}</span>
+                            )}
+                          </div>
+                        </div>
+                      </article>
+                    );
+                  })}
+                </div>
+              </div>
+            )}
+          </div>
+        )}
       </div>
     </section>
   );

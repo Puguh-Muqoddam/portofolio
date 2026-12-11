@@ -1,48 +1,49 @@
 import { useState, useEffect } from 'react';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
-import About from './components/About';
-import Skills from './components/Skills';
 import Projects from './components/Projects';
+import Skills from './components/Skills';
 import Experience from './components/Experience';
+import Publication from './components/Publication';
 import Contact from './components/Contact';
 
 function App() {
-  const [isDarkMode, setIsDarkMode] = useState(true);
-
-  // Initialize theme from localStorage or system preference, default to dark
-  useEffect(() => {
-    const savedTheme = localStorage.getItem('theme');
-    const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-    
-    if (savedTheme === 'light' || (!savedTheme && !prefersDark)) {
-      setIsDarkMode(false);
-    } else {
-      setIsDarkMode(true);
+  const [isDarkMode, setIsDarkMode] = useState(() => {
+    try {
+      return localStorage.getItem('theme') === 'dark';
+    } catch {
+      return false;
     }
-  }, []);
+  });
 
   useEffect(() => {
     if (isDarkMode) {
       document.documentElement.classList.add('dark');
-      localStorage.setItem('theme', 'dark');
+      try {
+        localStorage.setItem('theme', 'dark');
+      } catch {}
     } else {
       document.documentElement.classList.remove('dark');
-      localStorage.setItem('theme', 'light');
+      try {
+        localStorage.setItem('theme', 'light');
+      } catch {}
     }
   }, [isDarkMode]);
 
-  const toggleTheme = () => setIsDarkMode(!isDarkMode);
+  const toggleTheme = () => setIsDarkMode((prev) => !prev);
 
   return (
-    <div className="min-h-screen">
+    <div className="min-h-screen bg-canvas text-ink-primary">
+      <a href="#main-content" className="skip-link">
+        Skip to main content
+      </a>
       <Navbar isDarkMode={isDarkMode} toggleTheme={toggleTheme} />
-      <main>
+      <main id="main-content">
         <Hero />
-        <About />
-        <Skills />
         <Projects />
-        <Experience />
+        <Skills />
+        <Experience isDarkMode={isDarkMode} />
+        <Publication />
         <Contact />
       </main>
     </div>

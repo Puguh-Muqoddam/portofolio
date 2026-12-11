@@ -4,21 +4,33 @@ export default {
     "./index.html",
     "./src/**/*.{js,ts,jsx,tsx}",
   ],
-  darkMode: 'class', // Enable dark mode using 'class' strategy
+  darkMode: 'class',
   theme: {
     extend: {
       colors: {
-        brand: {
-          navy: '#0d1117',
-          blue: '#1E90FF',
-          dark: '#010409',
-        }
+        analog: {
+          mint: '#87EBD5',
+          sky: '#87CFEB',
+          periwinkle: '#879DEB',
+        },
+        canvas: 'var(--bg-canvas)',
+        paper: 'var(--bg-paper)',
+        ink: {
+          primary: 'var(--ink-primary)',
+          secondary: 'var(--ink-secondary)',
+          muted: 'var(--ink-muted)',
+        },
+        line: {
+          subtle: 'var(--border-subtle)',
+          strong: 'var(--border-strong)',
+        },
       },
       fontFamily: {
-        sans: ['Inter', 'system-ui', 'sans-serif'],
-        mono: ['Fira Code', 'monospace'],
+        serif: ['"Source Serif 4"', 'Georgia', 'Cambria', 'serif'],
+        sans: ['"Plus Jakarta Sans"', 'system-ui', '-apple-system', 'sans-serif'],
+        mono: ['"IBM Plex Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
       },
     },
   },
   plugins: [],
-}
+};

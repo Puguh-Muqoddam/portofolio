@@ -1,131 +1,96 @@
-import { motion } from 'framer-motion';
-import { Code2, Scale, Users, TrendingUp } from 'lucide-react';
+import { CAPABILITY_PILLARS, TOOLKIT_GROUPS, DOMAIN_META } from '../data/portfolioData';
 
 export default function Skills() {
-  const competencies = [
-    {
-      title: 'Full-Stack & Cloud Architecture',
-      icon: <Code2 className="text-brand-blue mb-4" size={32} />,
-      skills: [
-        'Next.js 16 & React 19 (Server Components)',
-        'TypeScript (Strict Mode)',
-        'Prisma 7 & PostgreSQL (Supabase)',
-        'Cloudflare Workers / Edge Serverless',
-        'Vitest & Unit/Integration Testing'
-      ]
-    },
-    {
-      title: 'Legislative & Legal Tech',
-      icon: <Scale className="text-brand-blue mb-4" size={32} />,
-      skills: [
-        'JDIH Legal Informatics & Archiving',
-        'Policy Drafting & Regulatory Review',
-        'Constitutional Reform (Ormawa)',
-        'Parliamentary Procedure & Deliberation',
-        'Legal Research & Statutory Analysis'
-      ]
-    },
-    {
-      title: 'Organizational Tech Leadership',
-      icon: <Users className="text-brand-blue mb-4" size={32} />,
-      skills: [
-        'Digital Transformation in Governance',
-        'Strategic Planning & Roadmap Delivery',
-        'Cross-Functional Team Coordination',
-        'Internship & Talent Development (15+ members)',
-        'Inter-Institutional Engagement'
-      ]
-    },
-    {
-      title: 'Economics & Budget Optimization',
-      icon: <TrendingUp className="text-brand-blue mb-4" size={32} />,
-      skills: [
-        'Islamic Economic Principles & Fiqh Muamalah',
-        'Applied Econometrics with RStudio',
-        '70% Budget Optimization via Concept Merging',
-        'Grant Securing (IDR 15M Coastal Program)',
-        'Stakeholder & Resource Allocation'
-      ]
-    }
-  ];
-
-  const tools = [
-    { name: 'TypeScript', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/typescript/typescript-original.svg' },
-    { name: 'Next.js', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nextjs/nextjs-original.svg' },
-    { name: 'React', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg' },
-    { name: 'Tailwind CSS', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/tailwindcss/tailwindcss-original.svg' },
-    { name: 'PostgreSQL', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postgresql/postgresql-original.svg' },
-    { name: 'Prisma ORM', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/prisma/prisma-original.svg' },
-    { name: 'Cloudflare', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/cloudflare/cloudflare-original.svg' },
-    { name: 'RStudio', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/rstudio/rstudio-original.svg' },
-    { name: 'Figma', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/figma/figma-original.svg' },
-    { name: 'Notion', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/notion/notion-original.svg' },
-    { name: 'Claude AI', icon: 'https://upload.wikimedia.org/wikipedia/commons/4/47/Claude_AI_logo.svg' },
-    { name: 'Gemini AI', icon: 'https://upload.wikimedia.org/wikipedia/commons/8/8a/Google_Gemini_logo.svg' },
-  ];
-
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.1
-      }
-    }
-  };
-
-  const itemVariants = {
-    hidden: { opacity: 0, y: 20 },
-    visible: { opacity: 1, y: 0 }
-  };
-
   return (
-    <section id="skills" className="py-20">
-      <div className="section-container">
-        <h2 className="heading-secondary">
-          <span className="text-brand-blue">02.</span> Core Competencies
-        </h2>
+    <section id="capabilities" className="border-b border-line-subtle bg-paper py-14 sm:py-20 lg:py-24">
+      <div className="editorial-container grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
+        <div className="lg:sticky lg:top-24 lg:col-span-4 lg:self-start">
+          <p className="mb-2 font-mono text-xs font-medium uppercase tracking-wider text-ink-muted">
+            Capabilities
+          </p>
+          <h2 className="section-title text-ink-primary">
+            Engineering, legal governance, and economic rigor
+          </h2>
+          <p className="mt-4 text-sm leading-relaxed text-ink-secondary sm:text-base">
+            Three analogous colors organize the portfolio into three connected disciplines, keeping
+            software architecture tied directly to institutional policy and budget accountability.
+          </p>
 
-        <motion.div 
-          variants={containerVariants}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true }}
-          className="grid md:grid-cols-2 lg:grid-cols-4 gap-6 mb-20"
-        >
-          {competencies.map((comp, index) => (
-            <motion.div key={index} variants={itemVariants} className="card flex flex-col items-start hover:border-brand-blue/50 transition-all duration-300">
-              {comp.icon}
-              <h3 className="text-lg font-bold mb-4 text-slate-900 dark:text-white">{comp.title}</h3>
-              <ul className="space-y-2 text-sm text-slate-600 dark:text-slate-400">
-                {comp.skills.map((skill, i) => (
-                  <li key={i} className="flex items-start gap-2">
-                    <div className="w-1.5 h-1.5 rounded-full bg-brand-blue shrink-0 mt-1.5" />
-                    <span>{skill}</span>
-                  </li>
-                ))}
-              </ul>
-            </motion.div>
-          ))}
-        </motion.div>
+          <dl className="mt-6 space-y-2.5 border-t border-line-subtle pt-5 text-sm">
+            {Object.values(DOMAIN_META).map((domain) => (
+              <div key={domain.id} className="flex items-center gap-2.5">
+                <span
+                  className="h-3 w-3 shrink-0 rounded-[2px]"
+                  style={{ backgroundColor: domain.swatch }}
+                  aria-hidden="true"
+                />
+                <dt className="font-medium text-ink-primary">{domain.label}</dt>
+              </div>
+            ))}
+          </dl>
+        </div>
 
-        <h3 className="text-2xl font-bold mb-8 text-center text-slate-900 dark:text-white">Tech Stack & Engineering Toolkit</h3>
-        <motion.div 
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 gap-6 md:gap-8 max-w-4xl mx-auto"
-        >
-          {tools.map((tool, index) => (
-            <div 
-              key={index} 
-              className="flex flex-col items-center justify-center p-4 rounded-xl bg-slate-50 dark:bg-slate-800/40 border border-slate-200 dark:border-slate-800 hover:border-brand-blue/50 hover:scale-105 transition-all duration-200 group"
-            >
-              <img src={tool.icon} alt={tool.name} className="w-10 h-10 object-contain mb-2 filter grayscale group-hover:grayscale-0 transition-all" />
-              <span className="text-xs font-mono text-slate-600 dark:text-slate-400 group-hover:text-brand-blue text-center">{tool.name}</span>
+        <div className="lg:col-span-8">
+          <div className="divide-y divide-line-subtle border-t border-line-subtle">
+            {CAPABILITY_PILLARS.map((pillar) => {
+              const domain = DOMAIN_META[pillar.domain];
+              return (
+                <div key={pillar.title} className="py-7 first:pt-6">
+                  <div className="mb-2 flex items-center gap-2.5">
+                    <span
+                      className="h-2.5 w-2.5 shrink-0 rounded-[2px]"
+                      style={{ backgroundColor: domain.swatch }}
+                      aria-hidden="true"
+                    />
+                    <span className="font-mono text-xs text-ink-muted">{domain.label}</span>
+                  </div>
+
+                  <h3 className="font-serif text-xl font-medium text-ink-primary sm:text-2xl">
+                    {pillar.title}
+                  </h3>
+                  <p className="mt-2 text-sm leading-relaxed text-ink-secondary sm:text-base">
+                    {pillar.summary}
+                  </p>
+
+                  <ul className="mt-4 space-y-2 text-sm leading-relaxed text-ink-secondary">
+                    {pillar.items.map((item) => (
+                      <li key={item} className="flex items-start gap-3">
+                        <span
+                          className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-ink-muted"
+                          aria-hidden="true"
+                        />
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              );
+            })}
+          </div>
+
+          <div className="mt-4 rounded-lg border border-line-subtle bg-canvas p-6">
+            <h3 className="mb-5 font-mono text-xs font-medium uppercase tracking-wider text-ink-muted">
+              Technical & Operational Toolkit
+            </h3>
+            <div className="space-y-5">
+              {TOOLKIT_GROUPS.map((group) => (
+                <div key={group.label}>
+                  <h4 className="mb-2 text-xs font-semibold text-ink-primary">{group.label}</h4>
+                  <div className="flex flex-wrap gap-2">
+                    {group.items.map((tool) => (
+                      <span
+                        key={tool}
+                        className="rounded-[4px] border border-line-subtle bg-paper px-2.5 py-1 text-xs font-medium text-ink-primary"
+                      >
+                        {tool}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              ))}
             </div>
-          ))}
-        </motion.div>
+          </div>
+        </div>
       </div>
     </section>
   );

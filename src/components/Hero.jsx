@@ -1,92 +1,100 @@
-import { useState, useEffect } from 'react';
-import { motion } from 'framer-motion';
-import { ArrowRight, ChevronDown, Code2 } from 'lucide-react';
+import { PROFILE, DOMAIN_META } from '../data/portfolioData';
 
 export default function Hero() {
-  const roles = [
-    "Tech Lead - Organizational Systems",
-    "Head of Legislation @ BLM FEB UNAIR",
-    "Full-Stack Web Architect (Next.js & TS)",
-    "Student of Islamic Economics"
-  ];
-  
-  const [currentRoleIndex, setCurrentRoleIndex] = useState(0);
-  const [currentText, setCurrentText] = useState('');
-  const [isDeleting, setIsDeleting] = useState(false);
-
-  // Typing effect logic
-  useEffect(() => {
-    const typeSpeed = isDeleting ? 40 : 80;
-    const currentRole = roles[currentRoleIndex];
-
-    const timeout = setTimeout(() => {
-      if (!isDeleting && currentText === currentRole) {
-        setTimeout(() => setIsDeleting(true), 1600); // Wait before deleting
-      } else if (isDeleting && currentText === '') {
-        setIsDeleting(false);
-        setCurrentRoleIndex((prev) => (prev + 1) % roles.length);
-      } else {
-        setCurrentText(currentRole.substring(0, currentText.length + (isDeleting ? -1 : 1)));
-      }
-    }, typeSpeed);
-
-    return () => clearTimeout(timeout);
-  }, [currentText, isDeleting, currentRoleIndex]);
-
   return (
-    <section id="home" className="relative min-h-screen flex items-center justify-center pt-20 overflow-hidden">
-      {/* Background decorations */}
-      <div className="absolute top-1/4 -left-1/4 w-1/2 h-1/2 bg-brand-blue/10 dark:bg-brand-blue/5 rounded-full blur-3xl pointer-events-none" />
-      <div className="absolute bottom-1/4 -right-1/4 w-1/2 h-1/2 bg-blue-400/10 dark:bg-blue-900/10 rounded-full blur-3xl pointer-events-none" />
-
-      <div className="section-container relative z-10 text-center flex flex-col items-center">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5 }}
-        >
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-blue/10 text-brand-blue text-sm font-mono font-medium mb-6">
-            <Code2 size={16} />
-            <span>Tech & Organizational Systems Architect</span>
-          </div>
-
-          <h1 className="text-5xl md:text-7xl lg:text-8xl font-bold tracking-tighter mb-6">
-            Puguh Muqoddam
-          </h1>
-          
-          <div className="h-12 md:h-16 mb-8 flex justify-center items-center">
-            <h2 className="text-xl md:text-3xl lg:text-4xl text-slate-600 dark:text-slate-400 font-medium typing-cursor">
-              {currentText}
-            </h2>
-          </div>
-
-          <p className="max-w-3xl mx-auto text-base md:text-lg text-slate-600 dark:text-slate-400 mb-10 leading-relaxed">
-            <em>"Menyatukan Aspirasi, Mengakselerasi Digitalisasi, Menegakkan Demokrasi"</em><br className="hidden sm:inline" />
-            Bridging full-stack web engineering, parliamentary governance, and organizational transformation to deliver production-grade platforms and institutional impact.
+    <section id="top" className="border-b border-line-subtle bg-canvas py-12 sm:py-16 lg:py-24">
+      <div className="editorial-container grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-start lg:gap-12">
+        <div className="lg:col-span-7">
+          <p className="mb-4 text-sm font-medium text-ink-muted">
+            {PROFILE.location}
           </p>
 
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-            <a 
-              href="#projects" 
-              className="px-8 py-4 bg-brand-blue hover:bg-blue-600 text-white rounded-full font-medium transition-all flex items-center gap-2 group shadow-lg shadow-brand-blue/20"
-            >
-              Explore Systems & Projects
-              <ArrowRight size={18} className="group-hover:translate-x-1 transition-transform" />
+          <h1 className="hero-title mb-6 text-ink-primary">
+            Systems architecture for student governance, B2B travel, and coastal communities.
+          </h1>
+
+          <p className="mb-8 max-w-2xl text-base leading-relaxed text-ink-secondary sm:text-lg">
+            I am {PROFILE.name}, an Islamic Economics undergraduate at Universitas Airlangga (GPA 3.74/4.00).
+            I lead statutory legislation and legal-tech infrastructure at BLM FEB UNAIR, direct B2B operations
+            and web engineering as CEO of Mubarak Miles Tour, and apply econometric methods to community
+            enterprise programs in East Java.
+          </p>
+
+          <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
+            <a href="#work" className="btn-primary">
+              Review selected systems
             </a>
-            <a 
-              href="#contact" 
-              className="px-8 py-4 bg-transparent border-2 border-slate-200 dark:border-slate-800 hover:border-brand-blue dark:hover:border-brand-blue rounded-full font-medium transition-colors"
-            >
-              Get In Touch
+            <a href={`mailto:${PROFILE.email}`} className="btn-secondary">
+              Email {PROFILE.email}
             </a>
           </div>
-        </motion.div>
-      </div>
 
-      <div className="absolute bottom-10 left-1/2 -translate-x-1/2 animate-bounce text-slate-400">
-        <a href="#about" aria-label="Scroll to About section">
-          <ChevronDown size={32} />
-        </a>
+          <blockquote className="mt-10 border-l-2 border-line-strong pl-4 font-serif text-base italic text-ink-secondary">
+            &ldquo;{PROFILE.motto}&rdquo;
+          </blockquote>
+        </div>
+
+        <aside
+          aria-label="Current roles and verified records"
+          className="overflow-hidden rounded-lg border border-line-subtle bg-paper lg:col-span-5"
+        >
+          <div className="tricolor-rule" aria-hidden="true">
+            <span style={{ backgroundColor: 'var(--color-1)' }} />
+            <span style={{ backgroundColor: 'var(--color-2)' }} />
+            <span style={{ backgroundColor: 'var(--color-3)' }} />
+          </div>
+
+          <div className="p-5 sm:p-6">
+            <h2 className="mb-4 font-mono text-xs font-medium uppercase tracking-wider text-ink-muted">
+              Current Mandate
+            </h2>
+
+            <ul className="divide-y divide-line-subtle">
+              {PROFILE.currentRoles.map((item) => {
+                const domain = DOMAIN_META[item.domain];
+                return (
+                  <li key={item.role} className="py-3.5 first:pt-0 last:pb-0">
+                    <div className="flex items-start gap-2.5">
+                      <span
+                        className="mt-1.5 h-2.5 w-2.5 shrink-0 rounded-[2px]"
+                        style={{ backgroundColor: domain.swatch }}
+                        aria-hidden="true"
+                      />
+                      <div className="min-w-0">
+                        <p className="text-sm font-semibold text-ink-primary">{item.role}</p>
+                        <p className="text-sm text-ink-secondary">{item.org}</p>
+                        <p className="mt-0.5 font-mono text-xs text-ink-muted">{item.period}</p>
+                      </div>
+                    </div>
+                  </li>
+                );
+              })}
+            </ul>
+
+            <div className="mt-6 border-t border-line-subtle pt-5">
+              <h3 className="mb-3 font-mono text-xs font-medium uppercase tracking-wider text-ink-muted">
+                Verified Figures
+              </h3>
+              <dl className="grid grid-cols-2 gap-4">
+                {PROFILE.verifiedMetrics.map((metric) => (
+                  <div key={metric.label} className="min-w-0">
+                    <dt className="flex items-center gap-2 font-serif text-2xl font-medium text-ink-primary">
+                      <span
+                        className="h-2 w-2 shrink-0 rounded-[1px]"
+                        style={{ backgroundColor: metric.accentVar }}
+                        aria-hidden="true"
+                      />
+                      <span>{metric.value}</span>
+                    </dt>
+                    <dd className="mt-1 text-xs leading-snug text-ink-secondary">
+                      {metric.label}
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+          </div>
+        </aside>
       </div>
     </section>
   );

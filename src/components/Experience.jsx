@@ -1,133 +1,264 @@
-import { motion } from 'framer-motion';
+import { useState, useEffect, useRef } from 'react';
+import {
+  LEADERSHIP_GROUPS,
+  EDUCATION,
+  HONOURS,
+  DOMAIN_META,
+  PROFILE,
+} from '../data/portfolioData';
 
-export default function Experience() {
-  const experiences = [
-    {
-      org: 'BLM FEB UNAIR (Badan Legislatif Mahasiswa)',
-      role: 'Head of Legislation Department & Tech Lead',
-      period: 'Jan 2026 — Present',
-      details: [
-        'Directing legislative policy formulation, constitutional review, and parliamentary procedure across FEB UNAIR',
-        'Architected and led the development of JDIH BLM FEB UNAIR (Next.js 16, TypeScript, Cloudflare Workers)',
-        'Expert Staff of Administration Bureau (Mar — Dec 2025) — Standardized administrative workflows',
-        'Executive Chair — Sidang Konstitusi Ormawa (2025) — Led constitutional amendment and established UKMF ARSITEK',
-        'Supervisor — BLMCLASS X INSPIRE & Sidang AD/ART BLM FEB UNAIR (2025)'
-      ]
-    },
-    {
-      org: 'KSEI AcSES FEB UNAIR',
-      role: 'Human Resource Development Staff',
-      period: 'Jan — Dec 2025',
-      details: [
-        'Executive Chair — Magang With AcSES (2025) — Managed 15+ recruits with 100% duty completion',
-        'Event Coordinator — AESTHEDIC (2025) — Led operational logistics and event execution'
-      ]
-    },
-    {
-      org: 'UNAIR SUSTAIN ACTION 2026',
-      role: 'Project Leader',
-      period: '2026',
-      details: [
-        'Secured IDR 15M in funding for Coastal Economic Empowerment program',
-        'Designed sustainable social and economic frameworks for underprivileged coastal communities'
-      ]
-    }
-  ];
+export default function Experience({ isDarkMode }) {
+  const [openIds, setOpenIds] = useState(['mubarak-miles', 'blm-feb-unair']);
+  const [graphState, setGraphState] = useState('loading');
+  const [graphAttempt, setGraphAttempt] = useState(0);
+  const imgRef = useRef(null);
 
-  const achievements = [
-    {
-      title: 'Digital Legal Transformation (JDIH)',
-      desc: 'Architected and deployed JDIH BLM FEB UNAIR with Next.js 16, TypeScript, Prisma 7, and Cloudflare Workers, digitizing entire legislative records.'
-    },
-    {
-      title: '100% Legislative Approval Rate',
-      desc: 'Compiled 4 comprehensive work program proposals for BLM\'s External Relations department — all approved without single revision.'
-    },
-    {
-      title: 'Constitutional Reform & UKMF ARSITEK',
-      desc: 'Chaired the Ormawa Constitutional Session resulting in 1 constitutional amendment and the formal founding of UKMF ARSITEK.'
-    },
-    {
-      title: 'Community Empowerment Funding',
-      desc: 'Secured IDR 15M in competitive grant funding for coastal community economic empowerment (UNAIR SUSTAIN ACTION 2026).'
-    },
-    {
-      title: 'Budget Optimization (Saved 70%)',
-      desc: 'Merged two major organizational event concepts into a single streamlined event, saving 70% of operational budget.'
+  const snakeSrc = isDarkMode
+    ? `https://raw.githubusercontent.com/Puguh-Muqoddam/Puguh-Muqoddam/output/github-contribution-grid-snake-dark.svg?v=${graphAttempt}`
+    : `https://raw.githubusercontent.com/Puguh-Muqoddam/Puguh-Muqoddam/output/github-contribution-grid-snake.svg?v=${graphAttempt}`;
+
+  useEffect(() => {
+    if (imgRef.current && imgRef.current.complete && imgRef.current.naturalWidth > 0) {
+      setGraphState('loaded');
+    } else {
+      setGraphState('loading');
     }
-  ];
+  }, [snakeSrc]);
+
+  const toggleGroup = (id) => {
+    setOpenIds((prev) =>
+      prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id]
+    );
+  };
+
+  const allExpanded = openIds.length === LEADERSHIP_GROUPS.length;
+
+  const handleToggleAll = () => {
+    if (allExpanded) {
+      setOpenIds([]);
+    } else {
+      setOpenIds(LEADERSHIP_GROUPS.map((g) => g.id));
+    }
+  };
 
   return (
-    <section id="experience" className="bg-slate-50 dark:bg-slate-800/20 py-20">
-      <div className="section-container">
-        <h2 className="heading-secondary">
-          <span className="text-brand-blue">04.</span> Leadership & Achievements
-        </h2>
-
-        <div className="grid lg:grid-cols-2 gap-16">
-          {/* Organizational Experience */}
-          <motion.div 
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="space-y-8"
-          >
-            <h3 className="text-2xl font-bold mb-6 border-b border-slate-200 dark:border-slate-700 pb-4 text-slate-900 dark:text-white">
-              Organizational Journey
-            </h3>
-            <div className="space-y-8 relative before:absolute before:inset-0 before:ml-5 before:-translate-x-px md:before:mx-auto md:before:translate-x-0 before:h-full before:w-0.5 before:bg-gradient-to-b before:from-transparent before:via-slate-300 dark:before:via-slate-700 before:to-transparent">
-              {experiences.map((exp, i) => (
-                <div key={i} className="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group is-active">
-                  <div className="flex items-center justify-center w-10 h-10 rounded-full border-4 border-white dark:border-brand-navy bg-brand-blue text-slate-500 shadow shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2 z-10" />
-                  
-                  <div className="w-[calc(100%-4rem)] md:w-[calc(50%-2.5rem)] card !p-6 hover:shadow-lg hover:-translate-y-1 transition-all duration-300">
-                    <div className="flex flex-col mb-2">
-                      <span className="text-brand-blue font-mono text-sm font-semibold">{exp.period}</span>
-                      <h4 className="text-xl font-bold text-slate-900 dark:text-white mt-1">{exp.role}</h4>
-                      <span className="text-slate-600 dark:text-slate-400 font-medium text-sm">{exp.org}</span>
-                    </div>
-                    <ul className="mt-4 space-y-2 text-sm text-slate-600 dark:text-slate-400 list-disc list-inside">
-                      {exp.details.map((detail, idx) => (
-                        <li key={idx} className="leading-relaxed">{detail}</li>
-                      ))}
-                    </ul>
-                  </div>
-                </div>
-              ))}
+    <section id="leadership" className="border-b border-line-subtle bg-canvas py-14 sm:py-20 lg:py-24">
+      <div className="editorial-container space-y-16">
+        <div>
+          <div className="mb-8 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+            <div className="max-w-2xl">
+              <p className="mb-2 font-mono text-xs font-medium uppercase tracking-wider text-ink-muted">
+                Leadership Record
+              </p>
+              <h2 className="section-title text-ink-primary">
+                Executive, legislative, and organizational roles
+              </h2>
             </div>
-          </motion.div>
 
-          {/* Key Achievements */}
-          <motion.div 
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.2 }}
-            className="space-y-8"
-          >
-            <h3 className="text-2xl font-bold mb-6 border-b border-slate-200 dark:border-slate-700 pb-4 text-slate-900 dark:text-white">
-              Key Milestones
-            </h3>
-            <div className="grid gap-6">
-              {achievements.map((achieve, i) => (
-                <div key={i} className="card group hover:border-brand-blue/50 transition-all">
-                  <div className="flex items-start gap-4">
-                    <div className="text-brand-blue font-mono text-xl opacity-50 font-bold mt-1">
-                      0{i+1}
-                    </div>
-                    <div>
-                      <h4 className="text-lg font-bold mb-2 group-hover:text-brand-blue transition-colors text-slate-900 dark:text-white">
-                        {achieve.title}
-                      </h4>
-                      <p className="text-slate-600 dark:text-slate-400 text-sm leading-relaxed">
-                        {achieve.desc}
+            <button
+              type="button"
+              onClick={handleToggleAll}
+              className="btn-secondary self-start sm:self-auto"
+            >
+              {allExpanded ? 'Collapse all roles' : 'Expand all roles'}
+            </button>
+          </div>
+
+          <div className="divide-y divide-line-subtle border-y border-line-subtle">
+            {LEADERSHIP_GROUPS.map((group) => {
+              const isOpen = openIds.includes(group.id);
+              const domain = DOMAIN_META[group.domain];
+              const panelId = `leadership-panel-${group.id}`;
+
+              return (
+                <div key={group.id}>
+                  <h3>
+                    <button
+                      type="button"
+                      aria-expanded={isOpen}
+                      aria-controls={panelId}
+                      onClick={() => toggleGroup(group.id)}
+                      className="flex min-h-[56px] w-full items-start justify-between gap-4 py-5 text-left transition-colors hover:bg-paper sm:items-center sm:px-3"
+                    >
+                      <div className="flex items-start gap-3">
+                        <span
+                          className="mt-2 h-2.5 w-2.5 shrink-0 rounded-[2px]"
+                          style={{ backgroundColor: domain.swatch }}
+                          aria-hidden="true"
+                        />
+                        <div>
+                          <span className="block font-serif text-lg font-medium text-ink-primary sm:text-xl">
+                            {group.organization}
+                          </span>
+                          <span className="mt-0.5 block text-sm text-ink-secondary">
+                            {group.primaryRole}
+                          </span>
+                        </div>
+                      </div>
+
+                      <div className="flex shrink-0 items-center gap-3">
+                        <span className="hidden font-mono text-xs text-ink-muted sm:inline">
+                          {group.period}
+                        </span>
+                        <svg
+                          width="16"
+                          height="16"
+                          viewBox="0 0 16 16"
+                          fill="none"
+                          stroke="currentColor"
+                          strokeWidth="1.6"
+                          aria-hidden="true"
+                          className={`text-ink-primary transition-transform duration-150 ${
+                            isOpen ? 'rotate-180' : ''
+                          }`}
+                        >
+                          <path d="M4 6l4 4 4-4" />
+                        </svg>
+                      </div>
+                    </button>
+                  </h3>
+
+                  {isOpen && (
+                    <div id={panelId} className="pb-6 pl-6 pr-2 sm:pl-9 sm:pr-4">
+                      <p className="mb-3 font-mono text-xs text-ink-muted sm:hidden">
+                        {group.period}
                       </p>
+                      <ul className="space-y-2.5 text-sm leading-relaxed text-ink-secondary">
+                        {group.highlights.map((bullet) => (
+                          <li key={bullet} className="flex items-start gap-3">
+                            <span
+                              className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-ink-muted"
+                              aria-hidden="true"
+                            />
+                            <span>{bullet}</span>
+                          </li>
+                        ))}
+                      </ul>
                     </div>
-                  </div>
+                  )}
                 </div>
-              ))}
+              );
+            })}
+          </div>
+        </div>
+
+        <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
+          <div className="rounded-lg border border-line-subtle bg-paper p-6 sm:p-7 lg:col-span-6">
+            <p className="mb-2 font-mono text-xs font-medium uppercase tracking-wider text-ink-muted">
+              Education & Credentials
+            </p>
+            <h3 className="font-serif text-2xl font-medium text-ink-primary">
+              {EDUCATION.institution}
+            </h3>
+            <p className="mt-1 text-sm font-medium text-ink-secondary">{EDUCATION.degree}</p>
+            <p className="mt-1 font-mono text-xs text-ink-muted">
+              {EDUCATION.period} · GPA {EDUCATION.gpa}
+            </p>
+
+            <div className="mt-5 border-t border-line-subtle pt-4">
+              <h4 className="mb-2 text-xs font-semibold uppercase tracking-wide text-ink-muted">
+                Relevant Coursework
+              </h4>
+              <p className="text-sm leading-relaxed text-ink-secondary">
+                {EDUCATION.coursework.join(', ')}
+              </p>
             </div>
-          </motion.div>
+
+            <div className="mt-4 border-t border-line-subtle pt-4">
+              <h4 className="mb-2 text-xs font-semibold uppercase tracking-wide text-ink-muted">
+                Certifications & Languages
+              </h4>
+              <ul className="space-y-1.5 text-sm text-ink-secondary">
+                {EDUCATION.certifications.map((cert) => (
+                  <li key={cert}>{cert}</li>
+                ))}
+                <li>
+                  Languages:{' '}
+                  {EDUCATION.languages.map((lang) => `${lang.name} (${lang.level})`).join(', ')}
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <div className="rounded-lg border border-line-subtle bg-canvas p-6 sm:p-7 lg:col-span-6">
+            <p className="mb-2 font-mono text-xs font-medium uppercase tracking-wider text-ink-muted">
+              Competition & Grant Honours
+            </p>
+            <h3 className="font-serif text-2xl font-medium text-ink-primary">
+              Verified academic and national distinctions
+            </h3>
+
+            <ul className="mt-5 divide-y divide-line-subtle">
+              {HONOURS.map((honour) => (
+                <li key={honour.title} className="flex items-baseline gap-4 py-3 first:pt-0 last:pb-0">
+                  <span className="shrink-0 font-mono text-xs font-medium text-ink-muted">
+                    {honour.year}
+                  </span>
+                  <span className="text-sm leading-snug text-ink-primary">{honour.title}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+
+        <div className="rounded-lg border border-line-subtle bg-paper p-5 sm:p-7">
+          <div className="mb-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+            <div>
+              <h3 className="font-serif text-xl font-medium text-ink-primary">
+                GitHub contribution activity
+              </h3>
+              <p className="mt-1 text-sm text-ink-secondary">
+                Generated automatically every 12 hours from public commit history on GitHub Actions.
+              </p>
+            </div>
+            <a
+              href={PROFILE.githubUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="btn-secondary self-start text-sm sm:self-auto"
+            >
+              View GitHub profile
+            </a>
+          </div>
+
+          <div className="relative overflow-x-auto rounded-md border border-line-subtle bg-canvas p-3">
+            {graphState === 'loading' && (
+              <p
+                role="status"
+                className="pointer-events-none absolute inset-0 flex items-center justify-center font-mono text-xs text-ink-muted"
+              >
+                Loading GitHub contribution graph...
+              </p>
+            )}
+
+            {graphState === 'error' ? (
+              <div className="py-8 text-center">
+                <p className="text-sm text-ink-secondary">
+                  Could not load the live GitHub contribution SVG right now.
+                </p>
+                <button
+                  type="button"
+                  onClick={() => setGraphAttempt((n) => n + 1)}
+                  className="btn-secondary mt-3 text-sm"
+                >
+                  Retry loading graph
+                </button>
+              </div>
+            ) : (
+              <img
+                ref={imgRef}
+                src={snakeSrc}
+                width={880}
+                height={192}
+                onLoad={() => setGraphState('loaded')}
+                onError={() => setGraphState('error')}
+                alt="Animated GitHub contribution grid showing Puguh Muqoddam commit activity"
+                className={`mx-auto h-auto w-full min-w-[640px] max-w-[880px] transition-opacity duration-150 ${
+                  graphState === 'loaded' ? 'opacity-100' : 'opacity-0'
+                }`}
+              />
+            )}
+          </div>
         </div>
       </div>
     </section>
