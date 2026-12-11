@@ -262,7 +262,7 @@ export default function Experience({ isDarkMode }) {
                 onLoad={() => setGraphState('loaded')}
                 onError={() => setGraphState('error')}
                 alt="Animated GitHub contribution grid showing Puguh Muqoddam commit activity"
-                className={`mx-auto h-auto w-full min-w-[640px] max-w-[880px] transition-opacity duration-150 ${
+                className={`mx-auto h-auto w-full min-w-[640px] max-w-[1280px] transition-opacity duration-150 ${
                   graphState === 'loaded' ? 'opacity-100' : 'opacity-0'
                 }`}
               />

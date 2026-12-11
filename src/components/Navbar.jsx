@@ -69,7 +69,7 @@ export default function Navbar({ isDarkMode, toggleTheme }) {
         isScrolled ? 'border-b border-line-subtle' : 'border-b border-transparent'
       }`}
     >
-      <div className="editorial-container relative flex h-16 items-center justify-between gap-3">
+      <div className="relative flex h-16 w-full items-center justify-between gap-3 px-5 sm:px-8 lg:px-12">
         {/* Desktop Left Navigation */}
         <nav aria-label="Primary" className="hidden items-center gap-1.5 lg:flex">
           <ul className="flex items-center gap-1.5">

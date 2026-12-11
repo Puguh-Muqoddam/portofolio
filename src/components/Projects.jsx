@@ -274,16 +274,16 @@ export default function Projects() {
                   Additional Platforms, Community Systems & Tooling
                 </h3>
 
-                <div className="grid grid-cols-1 gap-x-8 gap-y-2 border-t border-line-subtle md:grid-cols-2">
+                <div className="grid grid-cols-1 gap-x-8 gap-y-2 border-t border-line-subtle md:grid-cols-2 2xl:grid-cols-3">
                   {filteredActive.map((project, index) => {
                     const domain = DOMAIN_META[project.domain];
-                    const isLastOdd =
+                    const isLastOddMd =
                       filteredActive.length % 2 === 1 && index === filteredActive.length - 1;
                     return (
                       <article
                         key={project.id}
                         className={`flex flex-col justify-between border-b border-line-subtle py-6 ${
-                          isLastOdd ? 'md:col-span-2' : ''
+                          isLastOddMd ? 'md:col-span-2 2xl:col-span-1' : ''
                         }`}
                       >
                         <div>
