@@ -1,13 +1,15 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
-  <rect width="64" height="64" rx="12" fill="#141413" />
-  <g transform="translate(6, 16)">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" shape-rendering="geometricPrecision">
+  <rect width="512" height="512" rx="96" fill="#141413" />
+  <g transform="translate(46, 152) scale(0.82)">
     <path
-      d="M1.5 5 H13.2 C17.8 5 20.6 7.4 20.6 11.6 C20.6 15.8 17.8 18.2 13.2 18.2 H8.1 V25.1 H11.0 V27 H1.5 V25.1 H4.0 V6.9 H1.5 V5 Z M8.1 7.6 V15.5 H12.6 C15.1 15.5 16.4 14.1 16.4 11.6 C16.4 9.0 15.1 7.6 12.6 7.6 H8.1 Z"
+      d="M12 16 H126 C178 16 204 42 204 86 C204 130 178 156 126 156 H76 V202 Q76 212 90 214 H106 V224 H12 V214 H28 Q40 212 40 202 V38 Q40 28 28 26 H12 Z M76 40 V132 H120 C149 132 163 116 163 86 C163 56 149 40 120 40 Z"
       fill="#F4F4F0"
       fill-rule="evenodd"
     />
-    <polygon points="24,5 33.5,27 24,27" fill="#87EBD5" />
-    <polygon points="27.4,5 31.7,5 41.2,27 36.9,27" fill="#87CFEB" />
-    <polygon points="35.2,5 39.5,5 49.0,27 44.7,27" fill="#879DEB" />
+    <g transform="translate(232, 0)">
+      <path d="M10 21 Q10 15 15 20 L104 218 Q107 224 100 224 H16 Q10 224 10 218 Z" fill="#87EBD5" />
+      <path d="M50 16 H84 Q89 16 91 21 L179 219 Q181 224 176 224 H142 Q137 224 135 219 L47 21 Q45 16 50 16 Z" fill="#87CFEB" />
+      <path d="M128 16 H162 Q167 16 169 21 L257 219 Q259 224 254 224 H220 Q215 224 213 219 L125 21 Q123 16 128 16 Z" fill="#879DEB" />
+    </g>
   </g>
 </svg>

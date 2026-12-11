@@ -1,5 +1,6 @@
 import { useState, useEffect, useRef } from 'react';
 import { PROFILE } from '../data/portfolioData';
+import { AnchorP, AnchorSlantedM } from './BrandMark';
 
 const LEFT_LINKS = [
   { name: 'Work', href: '#work' },
@@ -13,42 +14,6 @@ const RIGHT_LINKS = [
 ];
 
 const ALL_LINKS = [...LEFT_LINKS, ...RIGHT_LINKS];
-
-function AnchorP() {
-  return (
-    <svg
-      xmlns="http://www.w3.org/2000/svg"
-      viewBox="0 0 21 24"
-      width="15"
-      height="17"
-      aria-hidden="true"
-      className="brand-pm-mark shrink-0"
-    >
-      <path
-        d="M1 2 H12.4 C17.1 2 19.9 4.5 19.9 8.7 C19.9 12.9 17.1 15.4 12.4 15.4 H7.3 V20.1 H10.2 V22 H1 V20.1 H3.5 V3.9 H1 V2 Z M7.3 4.6 V12.7 H11.8 C14.3 12.7 15.6 11.3 15.6 8.7 C15.6 6.1 14.3 4.6 11.8 4.6 H7.3 Z"
-        fill="currentColor"
-        fillRule="evenodd"
-      />
-    </svg>
-  );
-}
-
-function AnchorSlantedM() {
-  return (
-    <svg
-      xmlns="http://www.w3.org/2000/svg"
-      viewBox="0 0 27 24"
-      width="19"
-      height="17"
-      aria-hidden="true"
-      className="brand-pm-mark brand-pm-interactive pm-anchor-m shrink-0"
-    >
-      <polygon className="pm-stroke-1" points="1,2 10.5,22 1,22" fill="currentColor" />
-      <polygon className="pm-stroke-2" points="4.4,2 8.7,2 18.2,22 13.9,22" fill="currentColor" />
-      <polygon className="pm-stroke-3" points="12.2,2 16.5,2 26.0,22 21.7,22" fill="currentColor" />
-    </svg>
-  );
-}
 
 export default function Navbar({ isDarkMode, toggleTheme }) {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
