@@ -10,6 +10,7 @@ const LEFT_LINKS = [
 
 const RIGHT_LINKS = [
   { name: 'Publication', href: '#publication' },
+  { name: 'Photography', href: '#photography' },
   { name: 'Contact', href: '#contact' },
 ];
 

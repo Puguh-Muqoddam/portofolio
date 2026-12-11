@@ -245,22 +245,44 @@ export default function Projects() {
                           </div>
                         </div>
 
-                        <div className="border-t border-line-subtle bg-paper p-6 sm:p-8 lg:col-span-5 lg:border-l lg:border-t-0">
-                          <h4 className="mb-4 font-mono text-xs font-medium uppercase tracking-wider text-ink-muted">
-                            Technical Specification
-                          </h4>
-                          <dl className="divide-y divide-line-subtle">
-                            {project.specs.map((spec) => (
-                              <div key={spec.label} className="py-3.5 first:pt-0 last:pb-0">
-                                <dt className="text-xs font-semibold uppercase tracking-wide text-ink-muted">
-                                  {spec.label}
-                                </dt>
-                                <dd className="mt-1 text-sm leading-relaxed text-ink-primary">
-                                  {spec.value}
-                                </dd>
+                        <div className="flex flex-col border-t border-line-subtle bg-paper lg:col-span-5 lg:border-l lg:border-t-0">
+                          {project.image && (
+                            <figure className="border-b border-line-subtle">
+                              <div className="aspect-[16/10] w-full overflow-hidden bg-canvas">
+                                <img
+                                  src={project.image.src}
+                                  width={project.image.width}
+                                  height={project.image.height}
+                                  loading="lazy"
+                                  decoding="async"
+                                  alt={project.image.alt}
+                                  style={{ objectPosition: project.image.objectPosition || '50% 50%' }}
+                                  className="h-full w-full object-cover transition-transform duration-500 ease-out hover:scale-[1.03]"
+                                />
                               </div>
-                            ))}
-                          </dl>
+                              <figcaption className="px-6 py-2 font-mono text-[11px] text-ink-muted sm:px-8">
+                                {project.image.caption}
+                              </figcaption>
+                            </figure>
+                          )}
+
+                          <div className="p-6 sm:p-8">
+                            <h4 className="mb-4 font-mono text-xs font-medium uppercase tracking-wider text-ink-muted">
+                              Technical Specification
+                            </h4>
+                            <dl className="divide-y divide-line-subtle">
+                              {project.specs.map((spec) => (
+                                <div key={spec.label} className="py-3.5 first:pt-0 last:pb-0">
+                                  <dt className="text-xs font-semibold uppercase tracking-wide text-ink-muted">
+                                    {spec.label}
+                                  </dt>
+                                  <dd className="mt-1 text-sm leading-relaxed text-ink-primary">
+                                    {spec.value}
+                                  </dd>
+                                </div>
+                              ))}
+                            </dl>
+                          </div>
                         </div>
                       </div>
                       </article>
