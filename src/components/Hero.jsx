@@ -15,7 +15,7 @@ export default function Hero() {
             </h1>
           </Reveal>
 
-          <Reveal delay={70}>
+          <Reveal delay={90}>
             <p className="mb-8 max-w-2xl text-base leading-relaxed text-ink-secondary sm:text-lg">
               I am {PROFILE.name}, an Islamic Economics undergraduate at Universitas Airlangga (GPA 3.74/4.00).
               I lead statutory legislation and legal-tech infrastructure at BLM FEB UNAIR, direct B2B operations
@@ -24,7 +24,7 @@ export default function Hero() {
             </p>
           </Reveal>
 
-          <Reveal delay={130}>
+          <Reveal delay={170}>
             <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
               <a href="#work" className="btn-primary">
                 Review selected systems
@@ -40,7 +40,7 @@ export default function Hero() {
           </Reveal>
         </div>
 
-        <Reveal delay={160} className="lg:col-span-5">
+        <Reveal delay={220} className="lg:col-span-5">
           <aside
             aria-label="Current roles and verified records"
             className="editorial-hover-card overflow-hidden rounded-lg border border-line-subtle bg-paper"

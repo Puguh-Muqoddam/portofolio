@@ -6,7 +6,8 @@ export default function Skills() {
     <section id="capabilities" className="border-b border-line-subtle bg-paper py-14 sm:py-20 lg:py-24">
       <div className="editorial-container grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
         <div className="lg:sticky lg:top-24 lg:col-span-4 lg:self-start">
-          <p className="mb-2 font-mono text-xs font-medium uppercase tracking-wider text-ink-muted">
+          <Reveal>
+            <p className="mb-2 font-mono text-xs font-medium uppercase tracking-wider text-ink-muted">
             Capabilities
           </p>
           <h2 className="section-title text-ink-primary">
@@ -29,6 +30,7 @@ export default function Skills() {
               </div>
             ))}
           </dl>
+          </Reveal>
         </div>
 
         <div className="lg:col-span-8">
@@ -71,7 +73,8 @@ export default function Skills() {
             })}
           </div>
 
-          <div className="mt-4 rounded-lg border border-line-subtle bg-canvas p-6">
+          <Reveal delay={100}>
+            <div className="mt-4 rounded-lg border border-line-subtle bg-canvas p-6">
             <h3 className="mb-5 font-mono text-xs font-medium uppercase tracking-wider text-ink-muted">
               Technical & Operational Toolkit
             </h3>
@@ -93,6 +96,7 @@ export default function Skills() {
               ))}
             </div>
           </div>
+          </Reveal>
         </div>
       </div>
     </section>

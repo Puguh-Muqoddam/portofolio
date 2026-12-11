@@ -46,7 +46,8 @@ export default function Experience({ isDarkMode }) {
     <section id="leadership" className="border-b border-line-subtle bg-canvas py-14 sm:py-20 lg:py-24">
       <div className="editorial-container space-y-16">
         <div>
-          <div className="mb-8 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+          <Reveal>
+            <div className="mb-8 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
             <div className="max-w-2xl">
               <p className="mb-2 font-mono text-xs font-medium uppercase tracking-wider text-ink-muted">
                 Leadership Record
@@ -64,6 +65,7 @@ export default function Experience({ isDarkMode }) {
               {allExpanded ? 'Collapse all roles' : 'Expand all roles'}
             </button>
           </div>
+          </Reveal>
 
           <div className="divide-y divide-line-subtle border-y border-line-subtle">
             {LEADERSHIP_GROUPS.map((group) => {
@@ -210,7 +212,8 @@ export default function Experience({ isDarkMode }) {
         </div>
         </Reveal>
 
-        <div className="rounded-lg border border-line-subtle bg-paper p-5 sm:p-7">
+        <Reveal delay={80}>
+          <div className="rounded-lg border border-line-subtle bg-paper p-5 sm:p-7">
           <div className="mb-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
             <div>
               <h3 className="font-serif text-xl font-medium text-ink-primary">
@@ -269,6 +272,7 @@ export default function Experience({ isDarkMode }) {
             )}
           </div>
         </div>
+        </Reveal>
       </div>
     </section>
   );

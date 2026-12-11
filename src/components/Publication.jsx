@@ -9,14 +9,14 @@ export default function Publication() {
     >
       <div className="editorial-container">
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-start">
-          <div className="lg:col-span-4">
+          <Reveal className="lg:col-span-4">
             <p className="mb-2 font-mono text-xs font-medium uppercase tracking-wider text-ink-muted">
               Published Research
             </p>
             <h2 className="section-title text-ink-primary">
               Peer-reviewed journal publication
             </h2>
-          </div>
+          </Reveal>
 
           <Reveal delay={70} className="lg:col-span-8">
             <article className="editorial-hover-card rounded-lg border border-line-subtle bg-canvas p-6 sm:p-8">

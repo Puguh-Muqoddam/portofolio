@@ -21,18 +21,33 @@ export default function Reveal({ children, delay = 0, className = '' }) {
       return undefined;
     }
 
+    let raf1 = null;
+    let raf2 = null;
+
+    const triggerVisible = () => {
+      raf1 = window.requestAnimationFrame(() => {
+        raf2 = window.requestAnimationFrame(() => {
+          setVisible(true);
+        });
+      });
+    };
+
     const observer = new IntersectionObserver(
       (entries) => {
         if (entries[0]?.isIntersecting) {
-          setVisible(true);
+          triggerVisible();
           observer.disconnect();
         }
       },
-      { threshold: 0.08, rootMargin: '0px 0px -36px 0px' }
+      { threshold: 0.06, rootMargin: '0px 0px -8% 0px' }
     );
 
     observer.observe(node);
-    return () => observer.disconnect();
+    return () => {
+      observer.disconnect();
+      if (raf1 !== null) window.cancelAnimationFrame(raf1);
+      if (raf2 !== null) window.cancelAnimationFrame(raf2);
+    };
   }, []);
 
   return (

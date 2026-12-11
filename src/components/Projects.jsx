@@ -71,7 +71,8 @@ export default function Projects() {
   return (
     <section id="work" className="border-b border-line-subtle bg-canvas py-14 sm:py-20 lg:py-24">
       <div className="editorial-container">
-        <div className="mb-10 flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+        <Reveal>
+          <div className="mb-10 flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-2xl">
             <p className="mb-2 font-mono text-xs font-medium uppercase tracking-wider text-ink-muted">
               Selected Systems
@@ -116,6 +117,7 @@ export default function Projects() {
             </div>
           </search>
         </div>
+        </Reveal>
 
         <div className="mb-8 flex flex-wrap items-center justify-between gap-4 border-b border-line-subtle pb-5">
           <div className="flex flex-wrap gap-2" role="group" aria-label="Filter by domain">
@@ -168,7 +170,7 @@ export default function Projects() {
             </button>
           </div>
         ) : (
-          <div className="space-y-12">
+          <div key={selectedDomain} className="filter-fade space-y-12">
             {filteredFlagships.length > 0 && (
               <div className="space-y-6">
                 {filteredFlagships.map((project, index) => {
@@ -280,12 +282,12 @@ export default function Projects() {
                     const isLastOddMd =
                       filteredActive.length % 2 === 1 && index === filteredActive.length - 1;
                     return (
-                      <article
+                      <Reveal
                         key={project.id}
-                        className={`flex flex-col justify-between border-b border-line-subtle py-6 ${
-                          isLastOddMd ? 'md:col-span-2 2xl:col-span-1' : ''
-                        }`}
+                        delay={(index % 3) * 85}
+                        className={isLastOddMd ? 'md:col-span-2 2xl:col-span-1' : ''}
                       >
+                        <article className="flex h-full flex-col justify-between border-b border-line-subtle py-6">
                         <div>
                           <div className="mb-2.5 flex flex-wrap items-center justify-between gap-2 text-xs">
                             <span className="inline-flex items-center gap-1.5 font-medium text-ink-primary">
@@ -356,7 +358,8 @@ export default function Projects() {
                             )}
                           </div>
                         </div>
-                      </article>
+                        </article>
+                      </Reveal>
                     );
                   })}
                 </div>
