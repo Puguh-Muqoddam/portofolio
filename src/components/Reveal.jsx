@@ -8,14 +8,6 @@ export default function Reveal({ children, delay = 0, className = '' }) {
     const node = ref.current;
     if (!node) return undefined;
 
-    if (
-      typeof window !== 'undefined' &&
-      window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    ) {
-      setVisible(true);
-      return undefined;
-    }
-
     if (typeof IntersectionObserver === 'undefined') {
       setVisible(true);
       return undefined;
@@ -39,7 +31,7 @@ export default function Reveal({ children, delay = 0, className = '' }) {
           observer.disconnect();
         }
       },
-      { threshold: 0.06, rootMargin: '0px 0px -8% 0px' }
+      { threshold: 0.04, rootMargin: '0px 0px -6% 0px' }
     );
 
     observer.observe(node);

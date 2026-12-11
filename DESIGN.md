@@ -23,11 +23,12 @@
     8. **Contact & Footer (`#contact`)**: Asymmetric closing contact strip with direct `mailto:` link, functional one-click Copy Email button (`aria-live="polite"`), verified external profile links, and a single-row hairline footer.
 - **MOTION: 2 (Scroll-Reveal & Choreographed Editorial Transitions)**
   - Upgraded from MOTION 1 at the owner's explicit request for purposeful motion and an Anthropic-style header morph.
-  - Four bounded motions, each with a clear UX purpose (R-19) and disabled under `prefers-reduced-motion: reduce` (R-39):
+  - Four bounded motions, each with a clear UX purpose (R-19) and vestibular-safe reduced-motion behavior (R-39):
     1. **Header Kinetic Letter-Collapse Morph**: At the top of the page, `PUGUH MUQODDAM` is rendered with the architectural `P` and slanted `M` anchors in place; once scrolled past 48px, the intermediate (`UGUH`) and trailing (`UQODDAM`) segments collapse horizontally (`max-width: 0`, `opacity: 0`, `420ms cubic-bezier(0.22, 1, 0.36, 1)`) so `P` and slanted `M` glide together into the centered `PM` monogram, mirroring Anthropic's `ANTHROP\C` to `A\` choreography.
     2. **Scroll Reading Progress Hairline**: A `2px` analogous gradient rule (`#87EBD5` to `#87CFEB` to `#879DEB`) along the bottom of the header tracks reading position via `transform: scaleX()`.
-    3. **Single-Pass Editorial Reveal**: Section blocks enter once with a restrained `14px` upward glide (`480ms cubic-bezier(0.22, 1, 0.36, 1)`) via `IntersectionObserver`, never looping.
+    3. **Single-Pass Editorial Reveal**: Section blocks enter once with a restrained `24px` upward glide (`700ms cubic-bezier(0.16, 1, 0.3, 1)`) via `IntersectionObserver`, never looping.
     4. **Smooth Accordion & Interactive Tactility**: Leadership disclosures open/close smoothly via CSS `grid-template-rows` (`260ms`), flagship dossiers respond to hover with crisp border emphasis, and the three slanted strokes of the `PM` mark reveal the three analogous colors on hover.
+  - **Vestibular-Safe Reduced Motion (`@media (prefers-reduced-motion: reduce)`)**: When the OS disables desktop animation effects (e.g., Windows Animation Effects turned off), vertical travel (`translateY`), card hover lift, and image zoom are suppressed while smooth opacity dissolves (`550ms` editorial fade, `300ms` filter dissolve), header letter-collapse, and accordion transitions remain active so the site never turns stiff.
 
 ## 3. Color System (WCAG AA Computed Ratios)
 
